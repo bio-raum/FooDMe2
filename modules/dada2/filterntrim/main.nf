@@ -32,8 +32,8 @@ process DADA2_FILTNTRIM {
 
     # If no reads passed the filter, write  empty GZ file(s)
     for file in $outfiles; do
-        if [ ! -s "$file" ]; then
-        : | gzip -c > "$file"
+        if [ ! -s "\$file" ]; then
+        : | gzip -c > "\$file"
         fi
     done
 

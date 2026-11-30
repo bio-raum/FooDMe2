@@ -25,15 +25,20 @@ process DADA2_DENOISING {
 
     if (meta.single_end) {
         """
+        rc=0
         dada2-rs dada *.filt.fastq.gz --error-model *.error.json \
             --output $outJSON \
             --inherit-err-params $args \
             --threads $task.cpus \
-            --verbose
+            --verbose > dada2-rs.log 2>&1 || rc=\$?
+
+        # force verbose output and error log to task log
+        cat dada2-rs.log
 
         # On error, generate empty json
         rc=$?
-        if [ "$rc" -ne 0 ]; then
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSON
         fi
 
@@ -44,27 +49,37 @@ process DADA2_DENOISING {
         """
     } else {
         """
+        rc=0
         dada2-rs dada *_1.filt.fastq.gz --error-model *_1.error.json \
             --output $outJSONR1 \
             --inherit-err-params $args \
             --threads $task.cpus \
-            --verbose
+            --verbose > dada2-rs-1.log 2>&1 || rc=\$?
+
+        # force verbose output and error log to task log
+        cat dada2-rs-1.log
 
         # On error, generate empty json
         rc=$?
-        if [ "$rc" -ne 0 ]; then
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSONR1
         fi
 
+        rc=0
         dada2-rs dada *_2.filt.fastq.gz --error-model *_2.error.json \
             --output $outJSONR2 \
             --inherit-err-params $args\
             --threads $task.cpus \
-            --verbose
+            --verbose > dada2-rs-2.log 2>&1 || rc=\$?
+
+        # force verbose output and error log to task log
+        cat dada2-rs-2.log
 
         # On error, generate empty json
         rc=$?
-        if [ "$rc" -ne 0 ]; then
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSONR2
         fi
 

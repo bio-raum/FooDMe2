@@ -21,13 +21,18 @@ process DADA2_FILTERSIZE {
     def args    = task.ext.args ?: ''
     def outJSON = "\"${meta.sample_id}.ASVtable.json\""
     """
+    rc=0
     dada2-rs make-sequence-table *.merged.json $args \
         --order-by "abundance" \
-        --output $outJSON
+        --output $outJSON > dada2-rs-1.log 2>&1 || rc=\$?
+    
+    # force verbose output and error log to task log
+    cat dada2-rs-1.log
     
     # On error, generate empty json
     rc=$?
-    if [ "$rc" -ne 0 ]; then
+    if [ "\$rc" -ne 0 ]; then
+        echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
         touch $outJSON
     fi
 

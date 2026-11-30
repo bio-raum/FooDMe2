@@ -22,12 +22,17 @@ process DADA2_SEQTABLE_TO_FASTA {
     def outFASTA = "\"${meta.sample_id}_ASVs.fasta\""
 
     """
+    rc=0
     dada2-rs seq-table-to-fasta *.ASVtable.nochim.json \
-        --output $outFASTA
+        --output $outFASTA > dada2-rs.log 2>&1 || rc=\$?
+
+    # force verbose output and error log to task log
+    cat dada2-rs.log
 
     # On error, generate empty json
     rc=$?
-    if [ "$rc" -ne 0 ]; then
+    if [ "\$rc" -ne 0 ]; then
+        echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
         touch $outFASTA
     fi
 

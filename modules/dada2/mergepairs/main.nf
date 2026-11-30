@@ -28,18 +28,23 @@ process DADA2_MERGE_PAIRS {
         """
     } else {
         """
+        rc=0
         dada2-rs merge-pairs $args \
             --fwd-dada *_1.dada.json \
             --rev-dada *_2.dada.json \
-            --fwd-fastq *_1.filt.fastq.gz \
+            --fwd-fastq *_1.filt.fastq.gsz \
             --rev-fastq *_2.filt.fastq.gz \
             --output $outJSON $args\
             --threads $task.cpus \
-            --verbose
+            --verbose > dada2-rs.log 2>&1 || rc=\$?
+        
+        # force verbose output and error log to task log
+        cat dada2-rs.log
 
         # On error, generate empty json
         rc=$?
-        if [ "$rc" -ne 0 ]; then
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSON
         fi
 

@@ -23,15 +23,20 @@ process DADA2_RMCHIMERA {
 
     if (params.remove_chimera) {
         """
+        rc=0
         dada2-rs remove-bimera-denovo *.ASVtable.json $args \
             --output $outJSON
             --threads $task.cpus \
-            --verbose
+            --verbose > dada2-rs-1.log 2>&1 || rc=\$?
         
+        # force verbose output and error log to task log
+        cat dada2-rs-1.log
+
         # On error, generate empty json
         rc=$?
-        if [ "$rc" -ne 0 ]; then
-            touch $outJSON
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
+            touch $outJSONR1
         fi
 
         cat <<-END_VERSIONS > versions.yml

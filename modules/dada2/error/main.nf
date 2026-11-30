@@ -38,15 +38,21 @@ process DADA2_ERROR {
     
     if (meta.single_end) {
         """
+        rc=0
         dada2-rs learn-errors *.filt.fastq.gz \
             --output $outJSON \
             --seed $seed $args \
             --errfun $error_function \
-            --threads $task.cpus
+            --threads $task.cpus \
+            --verbose > dada2-rs.log 2>&1 || rc=\$?
+        
+        # force verbose output and error log to task log
+        cat dada2-rs.log
 
         # On error, generate empty json
         rc=$?
-        if [ "$rc" -ne 0 ]; then
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSON
         fi
 
@@ -57,29 +63,41 @@ process DADA2_ERROR {
         """
     } else {
         """
+        rc=0
         # Read 1
         dada2-rs learn-errors *_1.filt.fastq.gz \
             --output $outJSONR1 \
             --seed $seed $args \
             --errfun $error_function \
-            --threads $task.cpus
+            --threads $task.cpus \
+            --verbose > dada2-rs-1.log 2>&1 || rc=\$?
+
+        # force verbose output and error log to task log
+        cat dada2-rs-1.log
 
         # On error, generate empty json
         rc=$?
-        if [ "$rc" -ne 0 ]; then
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSONR1
         fi
 
         # Read 2
+        rc=0
         dada2-rs learn-errors *_2.filt.fastq.gz \
             --output $outJSONR2 \
             --seed $seed $args \
             --errfun $error_function \
-            --threads $task.cpus
+            --threads $task.cpus \
+            --verbose > dada2-rs-2.log 2>&1 || rc=\$?
+
+        # force verbose output and error log to task log
+        cat dada2-rs-2.log
 
         # On error, generate empty json
         rc=$?
-        if [ "$rc" -ne 0 ]; then
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSONR2
         fi
 
