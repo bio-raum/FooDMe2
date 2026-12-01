@@ -1,3 +1,10 @@
+## dev
+
+### Features
+
+- Migrated the entirety of the DADA2 workflow to use `dada2-rs`, a Rust re-implementation of DADA2. The workflow is now noticeably faster.
+- Improved error logging, reads tracking, and reporting of the DADA2 worfkflow.
+
 ## 1.8.1
 
 ### Features

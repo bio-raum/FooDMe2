@@ -1,7 +1,0 @@
-name: dada2_denoising_for_join
-channels:
-  - conda-forge
-  - bioconda
-  
-dependencies:
-  - bioconda::bioconductor-dada2=1.38.0

@@ -4,38 +4,54 @@ process DADA2_RMCHIMERA {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/bioconductor-dada2:1.38.0--r45ha27e39d_0' :
-        'quay.io/biocontainers/bioconductor-dada2:1.38.0--r45ha27e39d_0' }"
+        'quay.io/biocontainers/dada2-rs:0.5.0--hfa8f182_0' :
+        'quay.io/biocontainers/dada2-rs:0.5.0--hfa8f182_0' }"
 
     input:
     tuple val(meta), path(seqtab)
 
     output:
-    tuple val(meta), path('*.ASVtable.rds') , emit: rds
-    tuple val(meta), path('*.ASVtable.tsv') , emit: asvtsv, optional: true
-    path 'versions.yml'                     , emit: versions
-    path '*.args.txt'                       , emit: args
+    tuple val(meta), path('*.ASVtable.nochim.json') , emit: asvs
+    path 'versions.yml'                             , emit: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
-    def args = task.ext.args ?: 'method="consensus", minSampleFraction = 0.9, ignoreNNegatives = 1, minFoldParentOverAbundance = 2, minParentAbundance = 8, allowOneOff = FALSE, minOneOffParentDistance = 4, maxShift = 16'
-    """
-    #!/usr/bin/env Rscript
-    suppressPackageStartupMessages(library(dada2))
+    def args = task.ext.args ?: ''
+    def outJSON = "\"${meta.sample_id}.ASVtable.nochim.json\""
 
-    seqtab = readRDS("${seqtab}")
+    if (params.remove_chimera) {
+        """
+        rc=0
+        dada2-rs remove-bimera-denovo ${seqtab} $args \
+            --output $outJSON \
+            --threads $task.cpus \
+            --verbose > dada2-rs-1.log 2>&1 || rc=\$?
+        
+        # force verbose output and error log to task log
+        cat dada2-rs-1.log
 
-    if (is.null(seqtab) || length(seqtab) == 0) {
-        saveRDS(c(),"${meta.sample_id}.ASVtable.rds")
+        # On error, generate empty json
+        if [ "\$rc" -ne 0 ]; then
+            echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
+            touch $outJSON
+        fi
+
+        cat <<-END_VERSIONS > versions.yml
+        "${task.process}":
+            dada2-rs: \$(dada2-rs -v 2>&1 | sed 's/^.*dada2-rs: //; s/ .*\$//')
+        END_VERSIONS
+        """
     } else {
-        #remove chimera
-        seqtab.nochim <- removeBimeraDenovo(seqtab, $args, multithread=$task.cpus, verbose=TRUE)
-        write.table(seqtab.nochim, sep="\t", file="${meta.sample_id}.ASVtable.tsv", col.names = FALSE, quote=FALSE)
-        saveRDS(seqtab.nochim,"${meta.sample_id}.ASVtable.rds")
+        """
+        # skipping filtering, just copy file
+        cp *.ASVtable.json $outJSON
+
+        cat <<-END_VERSIONS > versions.yml
+        "${task.process}":
+            dada2-rs: \$(dada2-rs -v 2>&1 | sed 's/^.*dada2-rs: //; s/ .*\$//')
+        END_VERSIONS
+        """
     }
-    write.table('removeBimeraDenovo\t$args', file = "removeBimeraDenovo.args.txt", row.names = FALSE, col.names = FALSE, quote = FALSE, na = '')
-    writeLines(c("\\"${task.process}\\":", paste0("    R: ", paste0(R.Version()[c("major","minor")], collapse = ".")),paste0("    dada2: ", packageVersion("dada2")) ), "versions.yml")
-    """
 }
