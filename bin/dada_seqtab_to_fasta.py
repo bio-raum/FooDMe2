@@ -32,7 +32,7 @@ def main(seqtab, fasta):
     seqs = j.get("sequences", [])
     
     for i in range(len(seqs)):
-        records.append(f">ASV_{i};size={counts[i]}\n{seqs[i]}")
+        records.append(f">ASV_{i};size={counts[i]}\n{seqs[i]}\n")
 
     with open(fasta, "w") as fo:
         for r in records:
