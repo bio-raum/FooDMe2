@@ -27,10 +27,10 @@ def safe_read_json(file_path):
 def main(seqtab, fasta):
     j = safe_read_json(seqtab)
     records = []
-    
+
     counts = j.get("counts", [[]])[0]
     seqs = j.get("sequences", [])
-    
+
     for i in range(len(seqs)):
         records.append(f">ASV_{i+1};size={counts[i]}\n{seqs[i]}\n")
 
