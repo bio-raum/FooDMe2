@@ -81,7 +81,6 @@ def add_taxonomic_info(results, tax_lookup):
     for entry in results:
         taxid = entry["taxid"]
         if taxid in tax_lookup:
-            print(taxid)
             entry["common_english"] = tax_lookup[taxid].get("common_name", MISSING_ENTRY)
 
             translations = tax_lookup[taxid].get("translation", MISSING_ENTRY)
@@ -127,7 +126,7 @@ def main():
     else:
         df = pd.DataFrame(columns=["sample", "name", "taxid", "reads", "rank", "proportion", "cluster_ids"])
 
-    df.to_csv(args.output_tsv, sep="\t", index=False, encoding="utf-8-sig")
+    df.to_csv(args.output_tsv, sep="\t", index=False)
 
     # Aggregate data for JSON output
     aggd = {}
