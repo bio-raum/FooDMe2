@@ -60,11 +60,21 @@ def main(sample, filtntrim, denoising, merging, sizefilt, chimfilt, output):
 
     # merging
     j = safe_read_json(merging)
-    outdict[sample]["reads_tracking"]["paired_reads"] = j.get("total_pairs", 0)
-    outdict[sample]["reads_tracking"]["merging_pass"] = j.get("accepted_pairs", 0)
-    outdict[sample]["asvs_tracking"]["merging_pass"] = j.get("num_merged", 0)
-    outdict[sample]["reads_loss"]["unpaired"] = outdict[sample]["reads_tracking"]["denoising_pass"] - j.get("total_pairs", 0)
-    outdict[sample]["reads_loss"]["merging_failure"] = j.get("total_pairs", 0) - j.get("accepted_pairs", 0)
+
+    jsamples = j.get("samples", [])
+    if jsamples:
+        jdict = jsamples[0]
+        outdict[sample]["reads_tracking"]["paired_reads"] = jdict.get("total_pairs", 0)
+        outdict[sample]["reads_tracking"]["merging_pass"] = jdict.get("accepted_pairs", 0)
+        outdict[sample]["asvs_tracking"]["merging_pass"] = jdict.get("num_merged", 0)
+        outdict[sample]["reads_loss"]["unpaired"] = outdict[sample]["reads_tracking"]["denoising_pass"] - jdict.get("total_pairs", 0)
+        outdict[sample]["reads_loss"]["merging_failure"] = jdict.get("total_pairs", 0) - jdict.get("accepted_pairs", 0)
+    else:
+        outdict[sample]["reads_tracking"]["paired_reads"] = j.get("total_reads", 0)
+        outdict[sample]["reads_tracking"]["merging_pass"] = j.get("total_reads", 0)
+        outdict[sample]["asvs_tracking"]["merging_pass"] = j.get("num_asvs", 0)
+        outdict[sample]["reads_loss"]["unpaired"] = outdict[sample]["reads_tracking"]["denoising_pass"] - j.get("total_reads", 0)
+        outdict[sample]["reads_loss"]["merging_failure"] = j.get("total_reads", 0) - j.get("total_reads", 0)
 
     # sizefilt
     j = safe_read_json(sizefilt)
