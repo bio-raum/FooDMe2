@@ -88,7 +88,7 @@ workflow DADA2_WORKFLOW {
     ch_versions = ch_versions.mix(DADA2_DENOISING.out.versions)
 
     ch_stat_reports = ch_stat_reports.join(DADA2_DENOISING.out.denoised)
-    ch_reads_with_denoising = ch_filtered_readsjoin(DADA2_DENOISING.out.denoised)
+    ch_reads_with_denoising = ch_filtered_reads.join(DADA2_DENOISING.out.denoised)
 
     /*
     DADA2 merge reads or concatenate
@@ -119,7 +119,7 @@ workflow DADA2_WORKFLOW {
     DADA2_SEQTABLE_TO_FASTA(
         ch_asvs
     )
-    ch_versions = ch_versions.mix(HELPER_SEQTABLE_TO_FASTA.out.versions)
+    ch_versions = ch_versions.mix(DADA2_SEQTABLE_TO_FASTA.out.versions)
 
     // Denoising stats
     HELPER_DADA_STATS(
@@ -129,7 +129,7 @@ workflow DADA2_WORKFLOW {
     ch_qc_files = ch_qc_files.mix(HELPER_DADA_STATS.out.json)
 
     emit:
-    otus = HELPER_SEQTABLE_TO_FASTA.out.fasta
+    otus = DADA2_SEQTABLE_TO_FASTA.out.fasta
     versions = ch_versions
     qc = ch_qc_files
     stats = HELPER_DADA_STATS.out.json

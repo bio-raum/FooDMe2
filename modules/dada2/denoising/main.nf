@@ -8,7 +8,7 @@ process DADA2_DENOISING {
         'quay.io/biocontainers/dada2-rs:0.5.0--hfa8f182_0' }"
 
     input:
-    tuple val(meta), path('filtered/*'), path(errormodel)
+    tuple val(meta), path(filtered), path(errormodel)
 
     output:
     tuple val(meta), path('*.dada.json')    , emit: denoised
@@ -19,14 +19,15 @@ process DADA2_DENOISING {
 
     script:
     def args        = task.ext.args ?: ''
+    def prefix      = task.ext.prefix ?: meta.sample_id
     def outJSON     = "\"${meta.sample_id}.dada.json\""
     def outJSONR1   = "\"${meta.sample_id}_1.dada.json\""
-    def outJSONR1   = "\"${meta.sample_id}_2.dada.json\""
+    def outJSONR2   = "\"${meta.sample_id}_2.dada.json\""
 
     if (meta.single_end) {
         """
         rc=0
-        dada2-rs dada *.filt.fastq.gz --error-model *.error.json \
+        dada2-rs dada ${filtered} --error-model ${errormodel} \
             --output $outJSON \
             --inherit-err-params $args \
             --threads $task.cpus \
@@ -36,7 +37,6 @@ process DADA2_DENOISING {
         cat dada2-rs.log
 
         # On error, generate empty json
-        rc=$?
         if [ "\$rc" -ne 0 ]; then
             echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSON
@@ -50,7 +50,7 @@ process DADA2_DENOISING {
     } else {
         """
         rc=0
-        dada2-rs dada *_1.filt.fastq.gz --error-model *_1.error.json \
+        dada2-rs dada ${filtered[0]} --error-model ${errormodel[0]} \
             --output $outJSONR1 \
             --inherit-err-params $args \
             --threads $task.cpus \
@@ -60,14 +60,13 @@ process DADA2_DENOISING {
         cat dada2-rs-1.log
 
         # On error, generate empty json
-        rc=$?
         if [ "\$rc" -ne 0 ]; then
             echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSONR1
         fi
 
         rc=0
-        dada2-rs dada *_2.filt.fastq.gz --error-model *_2.error.json \
+        dada2-rs dada ${filtered[1]} --error-model ${errormodel[1]} \
             --output $outJSONR2 \
             --inherit-err-params $args\
             --threads $task.cpus \
@@ -77,7 +76,6 @@ process DADA2_DENOISING {
         cat dada2-rs-2.log
 
         # On error, generate empty json
-        rc=$?
         if [ "\$rc" -ne 0 ]; then
             echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
             touch $outJSONR2
