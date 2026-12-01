@@ -90,6 +90,15 @@ def main(sample, filtntrim, denoising, merging, sizefilt, chimfilt, output):
     outdict[sample]["asvs_tracking"]["chimeras_pass"] = len(j.get("sequences", []))
     outdict[sample]["reads_loss"]["filtered_chimeras"] = outdict[sample]["reads_tracking"]["length_pass"] - outdict[sample]["reads_tracking"]["chimeras_pass"]
 
+    # For compatibility with Vsearch report:
+    outdict[sample]["passing"] = outdict[sample]["reads_tracking"]["chimeras_pass"]
+    outdict[sample]["not_merged"] = outdict[sample]["reads_tracking"]["total_reads"] - outdict[sample]["asvs_tracking"]["merging_pass"]
+    outdict[sample]["filtered"] = outdict[sample]["reads_loss"]["filtered_length"] 
+    outdict[sample]["chimeras"] =  outdict[sample]["reads_loss"]["filtered_chimeras"]
+
+    # And for compatibility with the parsing for HTML report
+    outdict[sample]["reads_loss"]["passing"] = outdict[sample]["reads_tracking"]["chimeras_pass"]
+
     # Output
     with open(output, "w") as fo:
          json.dump(outdict, fo)
