@@ -1,0 +1,7 @@
+name: helper_dada_seqtable_to_fasta
+channels:
+  - conda-forge
+  - bioconda
+  
+dependencies:
+  - bioconda::bioinfokit=2.1.3

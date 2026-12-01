@@ -2,6 +2,6 @@ name: helper_dada_stats
 channels:
   - conda-forge
   - bioconda
-  
+
 dependencies:
-  - bioconda::bioconductor-dada2=1.30.0
+  - bioconda::bioinfokit=2.1.3

@@ -1,12 +1,12 @@
-include { DADA2_FILTNTRIM }             from './../../modules/dada2/filterntrim'
-include { DADA2_ERROR }                 from './../../modules/dada2/error'
-include { DADA2_DENOISING }             from './../../modules/dada2/denoising'
-include { DADA2_DENOISING_FOR_JOIN }    from './../../modules/dada2/denoising_for_join'
-include { DADA2_FILTERSIZE }            from './../../modules/dada2/filtersize'
-include { DADA2_RMCHIMERA }             from './../../modules/dada2/rmchimera'
-include { HELPER_SEQTABLE_TO_FASTA }    from './../../modules/helper/seqtable_to_fasta'
-include { HELPER_DADA_STATS }           from './../../modules/helper/dada_stats'
-include { HELPER_CHECK_BINNING }        from './../../modules/helper/check_binning'
+include { DADA2_FILTNTRIM }                 from './../../modules/dada2/filterntrim'
+include { DADA2_ERROR }                     from './../../modules/dada2/error'
+include { DADA2_DENOISING }                 from './../../modules/dada2/denoising'
+include { DADA2_MERGE_PAIRS }               from './../../modules/dada2/mergepairs'
+include { DADA2_FILTERSIZE }                from './../../modules/dada2/filtersize'
+include { DADA2_RMCHIMERA }                 from './../../modules/dada2/rmchimera'
+include { HELPER_DADA2_SEQTABLE_TO_FASTA }  from './../../modules/helper/dada_seqtable_to_fasta'
+include { HELPER_DADA_STATS }               from './../../modules/helper/dada_stats'
+include { HELPER_CHECK_BINNING }            from './../../modules/helper/check_binning'
 workflow DADA2_WORKFLOW {
     take:
     reads
@@ -63,8 +63,8 @@ workflow DADA2_WORKFLOW {
     )
     ch_filtered_reads = ch_filtered_reads.mix(DADA2_FILTNTRIM.out.filtered_reads)
     ch_versions = ch_versions.mix(DADA2_FILTNTRIM.out.versions)
-    
-    ch_stat_reports = reads.join(DADA2_FILTNTRIM.out.filtered_reads)
+
+    ch_stat_reports = reads.join(DADA2_FILTNTRIM.out.json)
     
     /*
     DADA2 Error model calculation
@@ -80,48 +80,46 @@ workflow DADA2_WORKFLOW {
     ch_reads_with_errors = ch_filtered_reads.join(DADA2_ERROR.out.errormodel)
 
     /*
-    DADA2 denoise and merge reads
+    DADA2 denoise 
     */
-    if (params.non_overlapping) {
-        DADA2_DENOISING_FOR_JOIN(
-            ch_reads_with_errors
-        )
-        ch_versions = ch_versions.mix(DADA2_DENOISING_FOR_JOIN.out.versions)
-        ch_stat_reports = ch_stat_reports.join(DADA2_DENOISING_FOR_JOIN.out.mergers)
-        ch_seqtab = ch_seqtab.mix(DADA2_DENOISING_FOR_JOIN.out.seqtab)
-    } else {
-        DADA2_DENOISING(
-            ch_reads_with_errors
-        )
-        ch_versions = ch_versions.mix(DADA2_DENOISING.out.versions)
-        ch_stat_reports = ch_stat_reports.join(DADA2_DENOISING.out.mergers)
-        ch_seqtab = ch_seqtab.mix(DADA2_DENOISING.out.seqtab)
-    }
+    DADA2_DENOISING(
+        ch_reads_with_errors
+    )
+    ch_versions = ch_versions.mix(DADA2_DENOISING.out.versions)
+
+    ch_stat_reports = ch_stat_reports.join(DADA2_DENOISING.out.denoised)
+    ch_reads_with_denoising = ch_filtered_reads.join(DADA2_DENOISING.out.denoised)
+
     /*
-    Filter by merged read size
+    DADA2 merge reads or concatenate
+    */
+    DADA2_MERGE_PAIRS(
+        ch_reads_with_denoising
+    )
+    ch_versions = ch_versions.mix(DADA2_MERGE_PAIRS.out.versions)
+    ch_stat_reports = ch_stat_reports.join(DADA2_MERGE_PAIRS.out.mergers)
+
+    /*
+    Make seqtable and filter by merged read size
     */
     DADA2_FILTERSIZE(
-        ch_seqtab
+        DADA2_MERGE_PAIRS.out.mergers
     )
     ch_versions = ch_versions.mix(DADA2_FILTERSIZE.out.versions)
-    ch_stat_reports = ch_stat_reports.join(DADA2_FILTERSIZE.out.filtered)
+    ch_stat_reports = ch_stat_reports.join(DADA2_FILTERSIZE.out.seqtable)
 
-    // Remove chimera
-    if (params.remove_chimera) {
-        DADA2_RMCHIMERA(
-            DADA2_FILTERSIZE.out.filtered
-        )
-        ch_versions = ch_versions.mix(DADA2_RMCHIMERA.out.versions)
-        ch_asvs = ch_asvs.mix(DADA2_RMCHIMERA.out.rds)
-    } else {
-        ch_asvs = ch_asvs.mix(DADA2_FILTERSIZE.out.filtered)
-    }
+    DADA2_RMCHIMERA(
+        DADA2_FILTERSIZE.out.seqtable
+    )
+    ch_versions = ch_versions.mix(DADA2_RMCHIMERA.out.versions)
+    ch_asvs = ch_asvs.mix(DADA2_RMCHIMERA.out.asvs)
+    ch_stat_reports = ch_stat_reports.join(ch_asvs)
+
     // Convert Dada2 Seq table to FASTA file
-    HELPER_SEQTABLE_TO_FASTA(
+    HELPER_DADA2_SEQTABLE_TO_FASTA(
         ch_asvs
     )
-    ch_versions = ch_versions.mix(HELPER_SEQTABLE_TO_FASTA.out.versions)
-    ch_stat_reports = ch_stat_reports.join(ch_asvs)
+    ch_versions = ch_versions.mix(HELPER_DADA2_SEQTABLE_TO_FASTA.out.versions)
 
     // Denoising stats
     HELPER_DADA_STATS(
@@ -131,7 +129,7 @@ workflow DADA2_WORKFLOW {
     ch_qc_files = ch_qc_files.mix(HELPER_DADA_STATS.out.json)
 
     emit:
-    otus = HELPER_SEQTABLE_TO_FASTA.out.fasta
+    otus = HELPER_DADA2_SEQTABLE_TO_FASTA.out.fasta
     versions = ch_versions
     qc = ch_qc_files
     stats = HELPER_DADA_STATS.out.json

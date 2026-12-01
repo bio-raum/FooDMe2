@@ -330,7 +330,10 @@ def filter_plot(file_list: list, mode: Mode, view: View) -> Figure:
 
 
 def cluster_plot(file_list: list, mode: Mode, view: View) -> Figure:
-    df = json_to_df(file_list, ["clustering"])
+    try:
+        df = json_to_df(file_list, ["clustering", "reads_loss"])  # for DADA2
+    except KeyError:
+        df = json_to_df(file_list, ["clustering"])
     xdata, xlabel = "count", "Read number"
     hover_label = "%{customdata}: %{x} reads<extra></extra>"
     if View(view) == View.PERC:
