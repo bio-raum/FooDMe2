@@ -1,12 +1,12 @@
-include { DADA2_FILTNTRIM }             from './../../modules/dada2/filterntrim'
-include { DADA2_ERROR }                 from './../../modules/dada2/error'
-include { DADA2_DENOISING }             from './../../modules/dada2/denoising'
-include { DADA2_MERGE_PAIRS }           from './../../modules/dada2/mergepairs'
-include { DADA2_FILTERSIZE }            from './../../modules/dada2/filtersize'
-include { DADA2_RMCHIMERA }             from './../../modules/dada2/rmchimera'
-include { DADA2_SEQTABLE_TO_FASTA }     from './../../modules/dada2/seqtable_to_fasta'
-include { HELPER_DADA_STATS }           from './../../modules/helper/dada_stats'
-include { HELPER_CHECK_BINNING }        from './../../modules/helper/check_binning'
+include { DADA2_FILTNTRIM }                 from './../../modules/dada2/filterntrim'
+include { DADA2_ERROR }                     from './../../modules/dada2/error'
+include { DADA2_DENOISING }                 from './../../modules/dada2/denoising'
+include { DADA2_MERGE_PAIRS }               from './../../modules/dada2/mergepairs'
+include { DADA2_FILTERSIZE }                from './../../modules/dada2/filtersize'
+include { DADA2_RMCHIMERA }                 from './../../modules/dada2/rmchimera'
+include { HELPER_DADA2_SEQTABLE_TO_FASTA }  from './../../modules/helper/dada_seqtable_to_fasta'
+include { HELPER_DADA_STATS }               from './../../modules/helper/dada_stats'
+include { HELPER_CHECK_BINNING }            from './../../modules/helper/check_binning'
 workflow DADA2_WORKFLOW {
     take:
     reads
@@ -116,10 +116,10 @@ workflow DADA2_WORKFLOW {
     ch_stat_reports = ch_stat_reports.join(ch_asvs)
 
     // Convert Dada2 Seq table to FASTA file
-    DADA2_SEQTABLE_TO_FASTA(
+    HELPER_DADA2_SEQTABLE_TO_FASTA(
         ch_asvs
     )
-    ch_versions = ch_versions.mix(DADA2_SEQTABLE_TO_FASTA.out.versions)
+    ch_versions = ch_versions.mix(HELPER_DADA2_SEQTABLE_TO_FASTA.out.versions)
 
     // Denoising stats
     HELPER_DADA_STATS(
@@ -129,7 +129,7 @@ workflow DADA2_WORKFLOW {
     ch_qc_files = ch_qc_files.mix(HELPER_DADA_STATS.out.json)
 
     emit:
-    otus = DADA2_SEQTABLE_TO_FASTA.out.fasta
+    otus = HELPER_DADA2_SEQTABLE_TO_FASTA.out.fasta
     versions = ch_versions
     qc = ch_qc_files
     stats = HELPER_DADA_STATS.out.json

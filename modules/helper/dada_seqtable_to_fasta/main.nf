@@ -1,11 +1,11 @@
-process DADA2_SEQTABLE_TO_FASTA {
+process HELPER_DADA2_SEQTABLE_TO_FASTA {
     tag "$meta.sample_id"
     label 'short_parallel'
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'quay.io/biocontainers/dada2-rs:0.5.0--hfa8f182_0' :
-        'quay.io/biocontainers/dada2-rs:0.5.0--hfa8f182_0' }"
+        'https://depot.galaxyproject.org/singularity/bioinfokit:2.1.3--pyh7cba7a3_0' :
+        'quay.io/biocontainers/bioinfokit:2.1.3--pyh7cba7a3_0' }"
 
     input:
     tuple val(meta), path(asvs)
@@ -22,22 +22,11 @@ process DADA2_SEQTABLE_TO_FASTA {
     def outFASTA = "\"${meta.sample_id}_ASVs.fasta\""
 
     """
-    rc=0
-    dada2-rs seq-table-to-fasta ${asvs} \
-        --output $outFASTA > dada2-rs.log 2>&1 || rc=\$?
-
-    # force verbose output and error log to task log
-    cat dada2-rs.log
-
-    # On error, generate empty json
-    if [ "\$rc" -ne 0 ]; then
-        echo "WARNING: dada2-rs failed with exit code \$rc. Writing empty output."
-        touch $outFASTA
-    fi
+    dada_seqtab_to_fasta.py --seqtab ${asvs} --fasta ${outFASTA}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        dada2-rs: \$(dada2-rs -v 2>&1 | sed 's/^.*dada2-rs: //; s/ .*\$//')
+        python: \$(python --version  | sed -e "s/Python //")
     END_VERSIONS
     """
-    }
+}
