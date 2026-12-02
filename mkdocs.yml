@@ -42,6 +42,7 @@ nav:
     - Legal notes: about/legal.md
 
 theme:
+  variant: modern
   name: material
   custom_dir: docs/overrides
   logo: img/pipelinelogo.png
