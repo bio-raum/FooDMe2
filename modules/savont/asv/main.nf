@@ -5,8 +5,8 @@ process SAVONT_ASV {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/savont:0.8.0--hec9b1f2_2' :
-        'quay.io/biocontainers/savont:0.8.0--hec9b1f2_2' }"
+        'https://depot.galaxyproject.org/singularity/savont:0.9.0--hec9b1f2_0' :
+        'quay.io/biocontainers/savont:0.9.0--hec9b1f2_0' }"
 
     input:
     tuple val(meta), path(reads)
@@ -36,7 +36,7 @@ process SAVONT_ASV {
     fi
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        savont: \$( fastqc --version | sed '/FastQC v/!d; s/.*v//' )
+        savont: \$( savont --version | sed 's/savont //' )
     END_VERSIONS
     """
 }
