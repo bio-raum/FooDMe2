@@ -13,7 +13,7 @@ def load_tax_lookup(tax_lookup_file):
 
     tax_lookup = {}
     try:
-        with open(tax_lookup_file, 'r', encoding="utf-8") as f:
+        with open(tax_lookup_file, 'r', encoding="utf-8-sig") as f:
             header = f.readline().rstrip('\r\n').split("\t")
             for line in f:
                 if not line.strip():
@@ -124,9 +124,13 @@ def main():
         df = pd.DataFrame.from_records(d)
         df = df.sort_values("proportion", ascending=False)
     else:
-        df = pd.DataFrame(columns=["sample", "name", "taxid", "reads", "rank", "proportion", "cluster_ids"])
+        df = pd.DataFrame(columns=[
+            "sample", "name", "taxid", "reads", "rank", 
+            "proportion", "cluster_ids", "common_english", "common_translated"
+        ])
 
-    df.to_csv(args.output_tsv, sep="\t", index=False)
+    with open(args.output_tsv, "w", encoding="utf-8", newline="") as f:
+        df.to_csv(f, sep="\t", index=False)
 
     # Aggregate data for JSON output
     aggd = {}
