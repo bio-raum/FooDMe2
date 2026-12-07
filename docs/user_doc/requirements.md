@@ -4,7 +4,7 @@ Below are some general guidelines to ensure that your data can be successfully a
 
 ## Nextflow
 
-FooDMe2 was developed in Nextflow and should work with Nextflow versions [24](https://github.com/nextflow-io/nextflow/releases/tag/v24.10.5) and [25](https://github.com/nextflow-io/nextflow/releases/tag/v25.10.5). FooDMe2 is **not** compatible with Nextflow release 26 or above at this time. 
+FooDMe2 was developed in Nextflow and should work with Nextflow versions [24](https://github.com/nextflow-io/nextflow/releases/tag/v24.10.5) and [25](https://github.com/nextflow-io/nextflow/releases/tag/v25.10.5). FooDMe2 is **not** guaranteed to work with Nextflow release 27 or above at this time. 
 
 ## Computing
 
@@ -20,7 +20,7 @@ FooDMe2 results are meant to be quantitative and thus require a certain amount o
 
 ## Primers
 
-We try to provide pre-configured profiles for pcr primer sets that are commonly used in monitoring. That said, failed removal of primer sites can be a source of great frustration and will prevent FooDMe2 from working correctly. Please note that **primer sequences should not be removed from the reads prior to running FooDMe2** since FooDMe2 uses the presence of primer sites as a criterion for inclusion of reads. In other words, all reads in which no primer sites were found, will be discarded.
+We try to provide pre-configured profiles for pcr primer sets that are commonly used in monitoring. That said, failed removal of primer sites can be a source of great frustration and will prevent FooDMe2 from working correctly. Please note that **primer sequences should not be removed from the reads prior to running FooDMe2** since FooDMe2 uses the presence of primer sites as a criterion for inclusion of reads. In other words, all reads in which no primer sites were found, will be discarded (at least for Illumina data - the rules for ONT and IonTorrent are a little bit more relaxed...).
 
 Custom primers should be provided in FASTA format, with no special characters in the sequence definition. Primers can include ambigious IUPAC bases and will be disambiguated directly within FooDMe2. 
 
@@ -41,4 +41,4 @@ FooDMe2 supports processing of Nanopore (ONT) reads. However, some restrictions 
 * Reads should be generated with the R10 chemistry; we did not test nor recommend R9 reads for use with FooDMe2.
 * Reads should be of high quality (ideally Q20); although the internally applied thresholds for filtering are user-configureable should your data be of lesser quality. 
 * Reads must be adapter-trimmed (sequencing adapters, that is) - and, if applicable, demultiplexed. FooDMe2 does not perform these processing steps. 
-* Reads must carry the PCR primers **at each end** of the read (fwd, rev) - do not remove PCR primers yourself (reads without complete primer sites are discarded by FooDMe2)!
+* Reads should preferrably carry the PCR primers **at each end** of the read (fwd, rev) - please do not remove PCR primers yourself. 
