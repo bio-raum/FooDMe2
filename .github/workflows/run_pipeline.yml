@@ -1,4 +1,4 @@
-name: Test successful pipeline execution using test profile
+name: Test successful pipeline deployment and  execution using test profile
 
 # Run the workflow when:
 #  - a pull request is made
@@ -118,7 +118,7 @@ jobs:
           nextflow run main.nf -profile docker,github_test --outdir ./results --vsearch --reference_base ./tests/refs --run_name test --input ./tests/data/samples_SE.tsv --primer_set "16S_ILM_ASU184_meat"
   
   test_ONT_docker:
-    name: Testing Illumina Vsearch workflow deployment (Docker)
+    name: Testing ONT workflow deployment (Docker)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
