@@ -55,11 +55,13 @@
       "description": "Less common options for the pipeline, typically set in a config file.",
       "help_text": "These options are common to all nf-core pipelines and allow you to customise some of the core preferences for how the pipeline runs.\n\nTypically these options would be set in a Nextflow config file loaded for all pipeline runs, such as `~/.nextflow/config`.",
       "properties": {
-        "version": {
+        "common_names": {
+          "type": "string",
+          "description": "A lookup-file to add translated common names to outputs"
+        },
+        "non_overlapping": {
           "type": "boolean",
-          "description": "Display version and exit.",
-          "fa_icon": "fas fa-question-circle",
-          "hidden": true
+          "description": "Paired-end reads are not overlapping (large amplicons)"
         },
         "reference_base": {
           "type": "string",
@@ -75,9 +77,11 @@
           "type": "boolean",
           "description": "Do not install GenBank core_nt (to safe storage space)"
         },
-        "non_overlapping": {
+        "version": {
           "type": "boolean",
-          "description": "Paired-end reads are not overlapping (large amplicons)"
+          "description": "Display version and exit.",
+          "fa_icon": "fas fa-question-circle",
+          "hidden": true
         }
       }
     },
@@ -255,10 +259,10 @@
         }
       },
       "required": [
-        "max_expected_errors",
-        "merging_max_mismatch",
-        "amplicon_max_length",
         "amplicon_min_length",
+        "amplicon_max_length",
+        "merging_max_mismatch",
+        "max_expected_errors",
         "max_ns"
       ]
     },
@@ -271,6 +275,10 @@
         "porechop": {
           "type": "boolean",
           "description": "Trim ONT reads with porechop (usually not necessary!)"
+        },
+        "ont_clustering": {
+          "type": "boolean",
+          "description": "Enable classic clustering instead of using a mapping-first appriach"
         },
         "ont_reads_min_q": {
           "type": "integer",
@@ -375,7 +383,7 @@
     },
     "logo": {
       "type": "string",
-      "default": "/home/mhoeppner/git/bio-raum/FooDMe2/assets/pipelinelogo.png",
+      "default": "/home/marc/git/bio-raum/FooDMe2/assets/pipelinelogo.png",
       "hidden": true
     },
     "skip_report": {
@@ -414,9 +422,6 @@
       "default": "https://zenodo.org/records/23071879/files/MIDORI2_GB267_BLAST.zip?download=1",
       "description": "URL of a Midori datadump on Zenodo - do not use unless instructed to.",
       "hidden": true
-    },
-    "common_names": {
-      "type": "string"
     }
   }
 }

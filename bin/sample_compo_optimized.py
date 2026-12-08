@@ -125,7 +125,7 @@ def main():
         df = df.sort_values("proportion", ascending=False)
     else:
         df = pd.DataFrame(columns=[
-            "sample", "name", "taxid", "reads", "rank", 
+            "sample", "name", "taxid", "reads", "rank",
             "proportion", "cluster_ids", "common_english", "common_translated"
         ])
 

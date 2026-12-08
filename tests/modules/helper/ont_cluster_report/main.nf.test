@@ -1,0 +1,32 @@
+nextflow_process {
+
+    name "Test Process HELPER_ONT_CLUSTER_REPORT"
+    script "modules/helper/ont_cluster_report/main.nf"
+    process "HELPER_ONT_CLUSTER_REPORT"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                // define parameters here. Example:
+                outdir = "tests/results"
+            }
+            process {
+                """
+                // define inputs of the process here. Example:
+                // input[0] = file("test-file.txt")
+                input[0] = channel.of([ [sample_id:'ont-test'], [file("${projectDir}/tests/data/ont/clustering/ONT_meat_simulated_HAC_savont.log")] ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            with(process.out.json) {
+                assert path(get(0).get(1)).md5 == "e48fde7088a09fafa96c80d94c6e00ba"
+            }
+        }
+
+    }
+
+}

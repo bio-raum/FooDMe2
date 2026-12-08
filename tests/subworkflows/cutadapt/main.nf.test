@@ -4,7 +4,7 @@ nextflow_workflow {
     script "subworkflows/cutadapt/main.nf"
     workflow "CUTADAPT_WORKFLOW"
 
-    test("Should run without failures") {
+    test("Illumina - Should run without failures") {
 
         when {
             params {
@@ -29,6 +29,36 @@ nextflow_workflow {
                 with(get(0)) {
                     with(get(1)) {
                         assert path(get(0)).md5 == "126b7b3d1654219ed478a969d61995c1"  
+                    }
+                }
+            } 
+        }
+    }
+
+    test("ONT - Should run without failures") {
+
+        when {
+            params {
+                // define parameters here. Example:
+                outdir = "tests/results"
+                primer_set = "16S_ONT_ASU184_meat"
+            }
+            workflow {
+                """
+                input[0] = channel.of( [ [sample_id:'ONT_meat_simulated_HAC', single_end:true], [ file("${projectDir}/tests/data/ont/ONT_meat_simulated_HAC.fastq.gz") ] ])
+                input[1] = channel.from(file("${projectDir}/assets/primers/16S_ASU184.fasta"))
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            // Take the first emission, which is [ meta, [ R1, R2 ] ] - and m5sum the R1
+            // The md5sum is computed on the uncompressed file!
+            with(workflow.out.trimmed) {
+                with(get(0)) {
+                    with(get(1)) {
+                        assert path(get(1)).md5 == "229cdce7600e17ba9327b02836390f62"  
                     }
                 }
             } 

@@ -495,3 +495,11 @@ it. Make sure to re-set any options you want to keep.
 `--blast_task` [ default = 'megablast']
 
 :   BLAST algorithm to use. Use 'blastn' for very short amplicons (<~30 nt). Since 'megablast' word size is 28nt is will likely not return results for amplicons shorter than that. In this case prefer 'blastn' that has a word size of 11.
+
+### ONT options
+
+Pipeline options specifically for ONT data. 
+
+`--ont_clustering` [ default = false ]
+
+:   Generate ONT OTUs using read clustering with [SAVONT](https://github.com/bluenote-1577/savont). Else, OTUs will be generated using a mapping-based approach. Note that some databases can only be used when setting `--ont_clustering` to true. 
