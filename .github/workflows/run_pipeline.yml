@@ -21,7 +21,8 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true # setup-apptainer has not update for Node24
 
 jobs:
-  test_apptainer:
+  test_IL_apptainer:
+    name: Testing workflow deployment with Apptainer (Illumina PE DADA2)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -44,7 +45,8 @@ jobs:
         run: |
           nextflow run main.nf -profile apptainer,github_test --outdir ./results --reference_base ./tests/refs --run_name test --input ./tests/data/samples.tsv --primer_set "16S_ILM_ASU184_meat" --ground_truth ./tests/data/groundtruth.tsv 
   
-  test_docker:
+  test_IL_docker:
+    name: Testing workflow deployment with Docker (Illumina PE DADA2)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -59,7 +61,8 @@ jobs:
         run: |
           nextflow run main.nf -profile docker,github_test --outdir ./results --reference_base ./tests/refs --run_name test --input ./tests/data/samples.tsv --primer_set "16S_ILM_ASU184_meat" --ground_truth ./tests/data/groundtruth.tsv 
 
-  test_conda:
+  test_IL_conda:
+    name: Testing workflow deployement with Conda (Illumina PE DADA2)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -80,4 +83,52 @@ jobs:
 
       - name: Run the pipeline
         run: |
-          nextflow run main.nf -profile conda,github_test --outdir ./results --reference_base ./tests/refs --run_name test --input ./tests/data/samples.tsv --primer_set "16S_ILM_ASU184_meat" --ground_truth ./tests/data/groundtruth.tsv 
+          nextflow run main.nf -profile conda,github_test --outdir ./results --reference_base ./tests/refs --run_name test --input ./tests/data/samples.tsv --primer_set "16S_ILM_ASU184_meat" --ground_truth ./tests/data/groundtruth.tsv
+
+  test_IL_SE_docker:
+    name: Testing Illumina single-end workflow deployment (Docker DADA2)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Nextflow
+        uses: nf-core/setup-nextflow@v3
+        with:
+          version: 25.10.4
+
+      - name: Run the pipeline
+        run: |
+          nextflow run main.nf -profile docker,github_test --outdir ./results --reference_base ./tests/refs --run_name test --input ./tests/data/samples_SE.tsv --primer_set "16S_ILM_ASU184_meat"
+
+  test_IL_Vsearch_docker:
+    name: Testing Illumina Vsearch workflow deployment (Docker)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Nextflow
+        uses: nf-core/setup-nextflow@v3
+        with:
+          version: 25.10.4
+
+      - name: Run the pipeline
+        run: |
+          nextflow run main.nf -profile docker,github_test --outdir ./results --vsearch --reference_base ./tests/refs --run_name test --input ./tests/data/samples_SE.tsv --primer_set "16S_ILM_ASU184_meat"
+  
+  test_ONT_docker:
+    name: Testing Illumina Vsearch workflow deployment (Docker)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Nextflow
+        uses: nf-core/setup-nextflow@v3
+        with:
+          version: 25.10.4
+
+      - name: Run the pipeline
+        run: |
+          nextflow run main.nf -profile docker,github_test --outdir ./results --vsearch --reference_base ./tests/refs --run_name test --input ./tests/data/samples_SE.tsv --primer_set "16S_ONT_ASU184_meat"
