@@ -121,13 +121,14 @@ def get_qual(file_list: list, fastp_label: str, read_label: str) -> pd.DataFrame
     return pd.DataFrame(rows, columns=["sample", "position", "qual"])
 
 
-def json_to_df(file_list: list, address: list) -> pd.DataFrame:
+def json_to_df(file_list: list, address: list, on_missing="ignore") -> pd.DataFrame:
     """
     parse Json into a count Dataframe, filling missing values with 0
     JSON value must be a list of key:value pairs corresponding to discrete category counts
     address is a list of nested json labels
     Returns a DataFrame with columns "sample", "label", "count"
     """
+    MISSING = object()
     samples = []
     all_labels = set()
 
@@ -136,7 +137,9 @@ def json_to_df(file_list: list, address: list) -> pd.DataFrame:
             jdata = json.load(f)
 
         sample = jdata["sample"]
-        data = get_nested(jdata, address)
+        data = get_nested(jdata, address, MISSING)
+        if data == MISSING and on_missing == "raise":
+            raise KeyError
 
         all_labels.update(data.keys())
 
@@ -331,7 +334,7 @@ def filter_plot(file_list: list, mode: Mode, view: View) -> Figure:
 
 def cluster_plot(file_list: list, mode: Mode, view: View) -> Figure:
     try:
-        df = json_to_df(file_list, ["clustering", "reads_loss"])  # for DADA2
+        df = json_to_df(file_list, ["clustering", "reads_loss"], on_missing="raise")  # for DADA2
     except KeyError:
         df = json_to_df(file_list, ["clustering"])
     xdata, xlabel = "count", "Read number"
