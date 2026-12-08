@@ -1,0 +1,496 @@
+{
+    "input": "samples.tsv",
+    "reads": null,
+    "outdir": "results_mapping",
+    "list_primers": false,
+    "list_dbs": false,
+    "reference_base": "/work_syn/references",
+    "reference_version": "1.4",
+    "midori_archive_url": "https://zenodo.org/records/23071879/files/MIDORI2_GB267_BLAST.zip?download=1",
+    "primer_set": "16S_ONT_ASU184_meat_fish",
+    "primers_fa": null,
+    "db": null,
+    "blast_db": null,
+    "common_names": null,
+    "disable_low_complexity": false,
+    "blast_low_complexity": "-dust no -soft_masking false",
+    "blast_evalue": "1e-20",
+    "blast_qcov": 95,
+    "blast_perc_id": 97,
+    "blast_bitscore_diff": 4,
+    "blast_min_consensus": 0.71,
+    "blast_task": "megablast",
+    "taxid_filter": 7711,
+    "blocklist": "/home/marc/git/bio-raum/FooDMe2/assets/blocklist.txt",
+    "non_overlapping": false,
+    "vsearch": false,
+    "vsearch_min_cov": 5,
+    "vsearch_cluster_id": 0.97,
+    "cdhit_cluster_id": 0.97,
+    "remove_chimera": true,
+    "amplicon_min_length": 60,
+    "amplicon_max_length": 95,
+    "max_expected_errors": 4.0,
+    "max_ns": 0,
+    "merging_max_mismatch": 1,
+    "pacbio": false,
+    "iontorrent": false,
+    "ont": true,
+    "ont_clustering": false,
+    "porechop": false,
+    "ont_reads_min_q": 15,
+    "options": false,
+    "binned_qual": false,
+    "fastp_options": "-l 50 -3 --cut_tail_window_size 4 --cut_tail_mean_quality 25",
+    "cutadapt_trim_3p": false,
+    "cutadapt_trim_flex": false,
+    "cutadapt_ont": true,
+    "cutadapt_options": "-m 40",
+    "store_reads": false,
+    "build_references": false,
+    "skip_genbank": false,
+    "ground_truth": false,
+    "benchmark_rank": "genus",
+    "benchmark_cutoff": 0.001,
+    "logo": "/home/marc/git/bio-raum/FooDMe2/assets/pipelinelogo.png",
+    "run_name": "ONT_16S",
+    "skip_report": false,
+    "plaintext_email": false,
+    "skip_multiqc": false,
+    "email": false,
+    "maxMultiqcEmailFileSize": {
+        "bytes": 26214400,
+        "giga": 0,
+        "kilo": 25600,
+        "mega": 25
+    },
+    "publish_dir_mode": "copy",
+    "custom_config_base": "https://raw.githubusercontent.com/bio-raum/nf-configs/main",
+    "max_cpus": 8,
+    "max_memory": {
+        "bytes": 64424509440,
+        "giga": 60,
+        "kilo": 62914560,
+        "mega": 61440
+    },
+    "primers": {
+        "amniotes_dobrovolny": {
+            "config": "conf/primers/16S_ILM_ASU184_meat.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Illumina"
+        },
+        "16S_ILM_ASU184_meat": {
+            "config": "conf/primers/16S_ILM_ASU184_meat.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Illumina"
+        },
+        "16S_IT_ASU184_meat": {
+            "config": "conf/primers/16S_ILM_ASU184_meat.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "IonTorrent"
+        },
+        "16S_ONT_ASU184_meat": {
+            "config": "conf/primers/16S_ONT_ASU184_meat.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Nanopore"
+        },
+        "16S_ILM_ASU184_fish": {
+            "config": "conf/primers/16S_ILM_ASU184_fish.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Illumina"
+        },
+        "16S_IT_ASU184_fish": {
+            "config": "conf/primers/16S_IT_ASU184_fish.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "IonTorrent"
+        },
+        "16S_ONT_ASU184_fish": {
+            "config": "conf/primers/16S_ONT_ASU184_fish.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Nanopore"
+        },
+        "16S_ONT_ASU184_meat_fish": {
+            "config": "conf/primers/16S_ONT_ASU184_meat_fish.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Nanopore"
+        },
+        "16S_ILM_ASU184_meat_fish": {
+            "config": "conf/primers/16S_ILM_ASU184_meat_fish.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Illumina"
+        },
+        "16S_IT_ASU184_meat_fish": {
+            "config": "conf/primers/16S_ILM_ASU184_meat_fish.config",
+            "description": "Amniote primer set described in Dobrovolny et al. 2019",
+            "doi": "10.1016/j.foodchem.2018.08.032",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "IonTorrent"
+        },
+        "16S_ILM_hillinger_insects": {
+            "config": "conf/primers/16S_ILM_hillinger_insects.config",
+            "description": "Insect primer set described in Hillinger et al. 2023",
+            "doi": "https://doi.org/10.3390/foods12051086",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Illumina"
+        },
+        "16S_IT_hillinger_insects": {
+            "config": "conf/primers/16S_IT_hillinger_insects.config",
+            "description": "Insect primer set described in Hillinger et al. 2023",
+            "doi": "https://doi.org/10.3390/foods12051086",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "IonTorrent"
+        },
+        "16S_ONT_hillinger_insects": {
+            "config": "conf/primers/16S_ONT_hillinger_insects.config",
+            "description": "Insect primer set described in Hillinger et al. 2023",
+            "doi": "https://doi.org/10.3390/foods12051086",
+            "target": [
+                "16S",
+                "lrRNA",
+                "LRNA"
+            ],
+            "platform": "Nanopore"
+        },
+        "COI_ILM_guenther_fish": {
+            "config": "conf/primers/COI_ILM_guenther_fish.config",
+            "description": "CO1 primer set described in Guenther et al. 2017",
+            "doi": "https://doi.org/10.1016/j.foodcont.2016.10.016A",
+            "target": [
+                "CO1",
+                "COX1",
+                "cytochrome oxidase"
+            ],
+            "platform": "Illumina"
+        },
+        "COI_IT_guenther_fish": {
+            "config": "conf/primers/COI_IT_guenther_fish.config",
+            "description": "CO1 primer set described in Guenther et al. 2017",
+            "doi": "https://doi.org/10.1016/j.foodcont.2016.10.016",
+            "target": [
+                "CO1",
+                "COX1",
+                "cytochrome oxidase"
+            ],
+            "platform": "IonTorrent"
+        },
+        "COI_ONT_guenther_fish": {
+            "config": "conf/primers/COI_ONT_guenther_fish.config",
+            "description": "CO1 primer set described in Guenther et al. 2017",
+            "doi": "https://doi.org/10.1016/j.foodcont.2016.10.016",
+            "target": [
+                "CO1",
+                "COX1",
+                "cytochrome oxidase"
+            ],
+            "platform": "Nanopore"
+        },
+        "COI_ILM_park_insects": {
+            "config": "conf/primers/COI_ILM_park_insects.config",
+            "description": "CO1 primer set described in Park et al.",
+            "doi": "https://doi.org/10.1371/journal.pone.0018749",
+            "target": [
+                "CO1",
+                "COX1",
+                "cytochrome oxidase"
+            ],
+            "platform": "Illumina"
+        },
+        "COI_IT_park_insects": {
+            "config": "conf/primers/COI_IT_park_insects.config",
+            "description": "CO1 primer set described in Park et al.",
+            "doi": "https://doi.org/10.1371/journal.pone.0018749",
+            "target": [
+                "CO1",
+                "COX1",
+                "cytochrome oxidase"
+            ],
+            "platform": "IonTorrent"
+        },
+        "COI_ONT_park_insects": {
+            "config": "conf/primers/COI_ONT_park_insects.config",
+            "description": "CO1 primer set described in Park et al.",
+            "doi": "https://doi.org/10.1371/journal.pone.0018749",
+            "target": [
+                "CO1",
+                "COX1",
+                "cytochrome oxidase"
+            ],
+            "platform": "Nanopore"
+        },
+        "cytb_ILM_ASU12_fish": {
+            "config": "conf/primers/cytb_ILM_ASU12_fish.config",
+            "description": "CYTB primer set described in BVL L10.00-12:2021-07",
+            "doi": "https://www.dinmedia.de/de/technische-regel/bvl-l-10-00-12/343253073",
+            "target": [
+                "CYTB"
+            ],
+            "platform": "Illumina"
+        },
+        "cytb_ILM_ASU12_meat": {
+            "config": "conf/primers/cytb_ILM_ASU12_meat.config",
+            "description": "CYTB primer set described in BVL L10.00-12:2021-07",
+            "doi": "https://www.dinmedia.de/de/technische-regel/bvl-l-10-00-12/343253073",
+            "target": [
+                "CYTB"
+            ],
+            "platform": "Illumina"
+        },
+        "cytb_IT_ASU12_fish": {
+            "config": "conf/primers/cytb_IT_ASU12_fish.config",
+            "description": "CYTB primer set described in BVL L10.00-12:2021-07",
+            "doi": "https://www.dinmedia.de/de/technische-regel/bvl-l-10-00-12/343253073",
+            "target": [
+                "CYTB"
+            ],
+            "platform": "IonTorrent"
+        },
+        "cytb_IT_ASU12_meat": {
+            "config": "conf/primers/cytb_IT_ASU12_meat.config",
+            "description": "CYTB primer set described in BVL L10.00-12:2021-07",
+            "doi": "https://www.dinmedia.de/de/technische-regel/bvl-l-10-00-12/343253073",
+            "target": [
+                "CYTB"
+            ],
+            "platform": "IonTorrent"
+        },
+        "cytb_ONT_ASU12_fish": {
+            "config": "conf/primers/cytb_ONT_ASU12_fish.config",
+            "description": "CYTB primer set described in BVL L10.00-12:2021-07",
+            "doi": "https://www.dinmedia.de/de/technische-regel/bvl-l-10-00-12/343253073",
+            "target": [
+                "CYTB"
+            ],
+            "platform": "Nanopore"
+        },
+        "cytb_ONT_ASU12_meat": {
+            "config": "conf/primers/cytb_ONT_ASU12_meat.config",
+            "description": "CYTB primer set described in BVL L10.00-12:2021-07",
+            "doi": "https://www.dinmedia.de/de/technische-regel/bvl-l-10-00-12/343253073",
+            "target": [
+                "CYTB"
+            ],
+            "platform": "Nanopore"
+        },
+        "ITS2short_ILM_AGES_plants": {
+            "config": "conf/primers/ITS2short_ILM_AGES_plants.config",
+            "description": "ITS2-short primer set AGES private",
+            "doi": "",
+            "target": [
+                "ITS2"
+            ],
+            "platform": "Illumina"
+        },
+        "trnLlong_ILM_Taberlet_plants": {
+            "config": "conf/primers/trnLlong_ILM_Taberlet_plants.config",
+            "description": "trnL-long primer set Taberlet",
+            "doi": "https://doi.org/10.1007/bf00037152",
+            "target": [
+                "trnL",
+                "CLP"
+            ],
+            "platform": "Illumina"
+        },
+        "rbcL_ILM_Little_plants": {
+            "config": "conf/primers/rbcL_ILM_Little.config",
+            "description": "rbcL primer set Little",
+            "doi": "https://doi.org/10.1111/1755-0998.12194",
+            "target": [
+                "rbcL"
+            ],
+            "platform": "Illumina"
+        }
+    },
+    "references": {
+        "taxonomy": {
+            "taxdb_url": "https://ftp.ncbi.nlm.nih.gov/blast/db/taxdb.tar.gz",
+            "taxdump_url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/new_taxdump/new_taxdump.tar.gz",
+            "taxid_url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz",
+            "nodes": "/work_syn/references/foodme2/1.4/new_taxdump/nodes.dmp",
+            "names": "/work_syn/references/foodme2/1.4/new_taxdump/names.dmp",
+            "rankedlineage": "/work_syn/references/foodme2/1.4/new_taxdump/rankedlineage.dmp",
+            "merged": "/work_syn/references/foodme2/1.4/new_taxdump/merged.dmp",
+            "taxidlineage": "/work_syn/references/foodme2/1.4/new_taxdump/taxidlineage.dmp",
+            "taxdb": "/work_syn/references/foodme2/1.4/taxdb"
+        },
+        "databases": {
+            "genbank": {
+                "url": false,
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/core_nt",
+                "description": "NCBI GenBank Core NT database",
+                "version": "NA"
+            },
+            "refseq": {
+                "url": "https://ftp.ncbi.nlm.nih.gov/refseq/release/mitochondrion/mitochondrion.1.1.genomic.fna.gz",
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/refseq",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/refseq/mitochondrion.1.1.genomic.fna",
+                "description": "NCBI RefSeq Mitochondria",
+                "version": "1.1"
+            },
+            "ncbi_its": {
+                "url": "https://ftp.ncbi.nlm.nih.gov/blast/db/ITS_eukaryote_sequences.tar.gz",
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/ncbi_its",
+                "description": "NCBI ITS Eukaryotes",
+                "version": "NA"
+            },
+            "lrna": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/lrna",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/lrna/lrna.fasta",
+                "description": "Midori lRNA",
+                "version": "Genbank 267"
+            },
+            "srna": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/srna",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/srna/srna.fasta",
+                "description": "Midori sRNA",
+                "version": "Genbank 267"
+            },
+            "co1": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/co1",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/co1/co1.fasta",
+                "description": "Midori co1",
+                "version": "Genbank 267"
+            },
+            "co2": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/co2",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/co2/co2.fasta",
+                "description": "Midori co2",
+                "version": "Genbank 267"
+            },
+            "co3": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/co3",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/co3/co3.fasta",
+                "description": "Midori co3",
+                "version": "Genbank 267"
+            },
+            "a6": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/a6",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/a6/d6.fasta",
+                "description": "Midori a6",
+                "version": "Genbank 267"
+            },
+            "a8": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/a8",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/a8/a8.fasta",
+                "description": "Midori a8",
+                "version": "Genbank 267"
+            },
+            "cytb": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/cytb",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/cytb/cytb.fasta",
+                "description": "Midori cytB",
+                "version": "Genbank 267"
+            },
+            "nd1": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/nd1",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/nd1/nd1.fasta",
+                "description": "Midori nd1",
+                "version": "Genbank 267"
+            },
+            "nd2": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/nd2",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/nd2/nd2.fasta",
+                "description": "Midori nd2",
+                "version": "Genbank 267"
+            },
+            "nd3": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/nd3",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/nd3/nd3.fasta",
+                "description": "Midori nd3",
+                "version": "Genbank 267"
+            },
+            "nd4l": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/nd4l",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/nd4l/nd4l.fasta",
+                "description": "Midori nd4l",
+                "version": "Genbank 267"
+            },
+            "nd4": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/nd4",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/nd4/ndf4.fasta",
+                "description": "Midori nd4",
+                "version": "Genbank 267"
+            },
+            "nd5": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/nd5",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/nd5/nd5.fasta",
+                "description": "Midori nd5",
+                "version": "Genbank 267"
+            },
+            "nd6": {
+                "blast_db": "/work_syn/references/foodme2/1.4/databases/nd6",
+                "fasta": "/work_syn/references/foodme2/1.4/databases/nd6/nd6.fasta",
+                "description": "Midori nd6",
+                "version": "Genbank 267"
+            }
+        }
+    },
+    "database": "lrna",
+    "fasta": "/home/marc/git/bio-raum/FooDMe2/assets/primers/16S_ASU184.fasta",
+    "version": "1.9.0"
+}

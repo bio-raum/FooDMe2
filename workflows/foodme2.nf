@@ -261,8 +261,8 @@ def set_blast_db(database) {
     }
     def blast_db = file(params.references.databases[database].blast_db, checkIfExists: true)
 
-    if (params.ont && !params.references.databases[database].fasta) {
-        log.warn "We do not have a FASTA version of this database; it is not currently possible to use it in combination with Nanopore data."
+    if (params.ont && !params.ont_clustering && !params.references.databases[database].fasta) {
+        log.warn "We do not have a FASTA version of this database; it is not currently possible to use it with nanopore read mapping.\nConsider switching to ONT clustering (--ont_clustering)."
         System.exit(1)
     }
     
