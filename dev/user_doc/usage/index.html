@@ -906,6 +906,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ont-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONT options
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1931,6 +1942,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ont-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ONT options
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2471,6 +2493,14 @@ The default of 98 seems to work quite well for our data, but will occasionally f
 <dt><code>--blast_task</code> [ default = 'megablast']</dt>
 <dd>
 <p>BLAST algorithm to use. Use 'blastn' for very short amplicons (&lt;~30 nt). Since 'megablast' word size is 28nt is will likely not return results for amplicons shorter than that. In this case prefer 'blastn' that has a word size of 11.</p>
+</dd>
+</dl>
+<h3 id="ont-options">ONT options</h3>
+<p>Pipeline options specifically for ONT data. </p>
+<dl>
+<dt><code>--ont_clustering</code> [ default = false ]</dt>
+<dd>
+<p>Generate ONT OTUs using read clustering with <a href="https://github.com/bluenote-1577/savont">SAVONT</a>. Else, OTUs will be generated using a mapping-based approach. Note that some databases can only be used when setting <code>--ont_clustering</code> to true. </p>
 </dd>
 </dl>
 
