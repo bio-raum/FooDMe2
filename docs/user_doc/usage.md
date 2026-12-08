@@ -97,7 +97,7 @@ where `myprofile` can either be a site-specific config file or one of the built-
     
     Please understand that this mode cannot be guaranteed to always detect the true binning as it can only go by what quality bins it sees in the first 10.000 reads.
 
-    2) Specify the actual binning use (if the automatic detection does not correctly find the real binning)
+    2) Specify the actual binning used (if the automatic detection does not correctly find the real binning)
 
     For example, assuming the basecaller used phred scores 12, 24 and 40 for binning
 
