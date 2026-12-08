@@ -33,13 +33,14 @@ def get_settings_file(path: str = ".") -> str:
 
 
 def get_nested(data: dict, path: list, default=None):
-    """Return value from nested dict"""
+    """
+    Return value from nested dict.
+    If the adress is not found, will return default.
+    """
     for key in path:
-        if not isinstance(data, dict):
+        if not isinstance(data, dict) or key not in data:
             return default
-        data = data.get(key, default)
-        if data is default:
-            return default
+        data = data[key]
     return data
 
 
