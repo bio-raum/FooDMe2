@@ -3,11 +3,16 @@
 ### Features
 
   - Migrated the entirety of the DADA2 workflow to use `dada2-rs`, a Rust re-implementation of DADA2. The workflow is now noticeably faster.
-  - Improved error logging, reads tracking, and reporting of the DADA2 worfkflow.
+  - Improved error logging, reads tracking, and reporting of the DADA2 and VSEARCH worfkflows.
 
 ### Documentation
 
   - Clarified some sections in the user manual
+
+### Bugfix
+
+  - VSERCH post-merging filtering now correctly uses the `amplicon_max_length` and `amplicon_min_length` parameters
+  - Reverted VSEARCH worfklow using `UNOISE` to using `CLUSTER_SIZE` in order to run an identity-based clustering using the `cluster_id` parameter, as written in the documentation.
 
 ## 1.8.1
 
