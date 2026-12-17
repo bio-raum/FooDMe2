@@ -22,7 +22,7 @@ process VSEARCH_FASTQFILTER {
     filtered = prefix + '.filtered.fasta'
 
     """
-    vsearch -fastq_filter $fq \
+    vsearch -fastq_filter $fq $args \
     -relabel ${meta.sample_id}_Filt. \
     -threads ${task.cpus} \
     --sample ${meta.sample_id} \

@@ -23,17 +23,29 @@ process VSEARCH_UCHIME_DENOVO {
     nonchimera = prefix + '.uchime_denovo.fasta'
     derep_uc = prefix + '.uchime_denovo.uc'
 
-    """
-    vsearch --uchime_denovo $fa \
-    --threads ${task.cpus} \
-    --uchimeout $derep_uc \
-    --sizein \
-    --sizeout \
-    --nonchimera $nonchimera $args
+    if (params.remove_chimera) {
+        """
+        vsearch --uchime_denovo $fa \
+        --threads ${task.cpus} \
+        --uchimeout $derep_uc \
+        --sizein \
+        --sizeout \
+        --nonchimera $nonchimera $args
 
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        vsearch: \$(vsearch --version 2>&1 | head -n 1 | sed 's/vsearch //g' | sed 's/,.*//g' | sed 's/^v//' | sed 's/_.*//')
-    END_VERSIONS
-    """
+        cat <<-END_VERSIONS > versions.yml
+        "${task.process}":
+            vsearch: \$(vsearch --version 2>&1 | head -n 1 | sed 's/vsearch //g' | sed 's/,.*//g' | sed 's/^v//' | sed 's/_.*//')
+        END_VERSIONS
+        """
+    } else {
+        """
+        # skipping filtering, just copy file
+        cp $fa $nonchimera
+
+        cat <<-END_VERSIONS > versions.yml
+        "${task.process}":
+            vsearch: \$(vsearch --version 2>&1 | head -n 1 | sed 's/vsearch //g' | sed 's/,.*//g' | sed 's/^v//' | sed 's/_.*//')
+        END_VERSIONS        
+        """
+    }
 }

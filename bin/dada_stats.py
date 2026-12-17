@@ -92,7 +92,7 @@ def main(sample, filtntrim, denoising, merging, sizefilt, chimfilt, output):
 
     # For compatibility with Vsearch report:
     outdict[sample]["passing"] = outdict[sample]["reads_tracking"]["chimeras_pass"]
-    outdict[sample]["not_merged"] = outdict[sample]["reads_tracking"]["total_reads"] - outdict[sample]["asvs_tracking"]["merging_pass"]
+    outdict[sample]["not_merged"] = outdict[sample]["reads_tracking"]["total_reads"] - outdict[sample]["reads_tracking"]["merging_pass"]
     outdict[sample]["filtered"] = outdict[sample]["reads_loss"]["filtered_length"]
     outdict[sample]["chimeras"] = outdict[sample]["reads_loss"]["filtered_chimeras"]
 
