@@ -90,7 +90,7 @@ def main(sample, fwd, fwdfilt, merged, filtered, clusters, clusters_filt, nonchi
     cluster_filt_reads = count_reads_from_clusters(clusters_filt)
     n_cluster_filt = count_reads(clusters_filt, fmt='fasta')
     outdict[sample]["reads_tracking"]["size_filtered_clusters"] = cluster_filt_reads
-    outdict[sample]["reads_loss"]["size_filtered_clusters"] = clustered_reads- cluster_filt_reads
+    outdict[sample]["reads_loss"]["size_filtered_clusters"] = clustered_reads - cluster_filt_reads
     outdict[sample]["otus_tracking"]["size_filtered_clusters"] = n_cluster_filt
 
     # Non-chimeric reads
@@ -99,7 +99,6 @@ def main(sample, fwd, fwdfilt, merged, filtered, clusters, clusters_filt, nonchi
     outdict[sample]["reads_tracking"]["chimeras_pass"] = non_chimeric
     outdict[sample]["reads_loss"]["filtered_chimeras"] = cluster_filt_reads - non_chimeric
     outdict[sample]["otus_tracking"]["chimeras_pass"] = nclusters_non_chimeric
-
 
     # JSON output
     outdict[sample]["passing"] = outdict[sample]["reads_tracking"]["chimeras_pass"]
@@ -112,7 +111,7 @@ def main(sample, fwd, fwdfilt, merged, filtered, clusters, clusters_filt, nonchi
 
     # Output
     with open(output, "w") as fo:
-            json.dump(outdict, fo)
+        json.dump(outdict, fo)
 
 
 if __name__ == '__main__':
