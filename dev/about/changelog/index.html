@@ -599,6 +599,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#bugfix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bugfix
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -628,7 +639,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix" class="md-nav__link">
+  <a href="#bugfix_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -656,7 +667,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#bugfix_1" class="md-nav__link">
+  <a href="#bugfix_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -767,7 +778,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix_2" class="md-nav__link">
+  <a href="#bugfix_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -828,7 +839,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix_3" class="md-nav__link">
+  <a href="#bugfix_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -878,7 +889,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix_4" class="md-nav__link">
+  <a href="#bugfix_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix:
@@ -950,7 +961,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix_5" class="md-nav__link">
+  <a href="#bugfix_6" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -2290,6 +2301,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#bugfix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bugfix
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2319,7 +2341,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix" class="md-nav__link">
+  <a href="#bugfix_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -2347,7 +2369,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#bugfix_1" class="md-nav__link">
+  <a href="#bugfix_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -2458,7 +2480,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix_2" class="md-nav__link">
+  <a href="#bugfix_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -2519,7 +2541,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix_3" class="md-nav__link">
+  <a href="#bugfix_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -2569,7 +2591,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix_4" class="md-nav__link">
+  <a href="#bugfix_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix:
@@ -2641,7 +2663,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bugfix_5" class="md-nav__link">
+  <a href="#bugfix_6" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Bugfix
@@ -2943,11 +2965,16 @@
 <h3 id="features">Features</h3>
 <ul>
 <li>Migrated the entirety of the DADA2 workflow to use <code>dada2-rs</code>, a Rust re-implementation of DADA2. The workflow is now noticeably faster.</li>
-<li>Improved error logging, reads tracking, and reporting of the DADA2 worfkflow.</li>
+<li>Improved error logging, reads tracking, and reporting of the DADA2 and VSEARCH worfkflows.</li>
 </ul>
 <h3 id="documentation">Documentation</h3>
 <ul>
 <li>Clarified some sections in the user manual</li>
+</ul>
+<h3 id="bugfix">Bugfix</h3>
+<ul>
+<li>VSERCH post-merging filtering now correctly uses the <code>amplicon_max_length</code> and <code>amplicon_min_length</code> parameters</li>
+<li>Reverted VSEARCH worfklow using <code>UNOISE</code> to using <code>CLUSTER_SIZE</code> in order to run an identity-based clustering using the <code>cluster_id</code> parameter, as written in the documentation.</li>
 </ul>
 <h2 id="181">1.8.1</h2>
 <h3 id="features_1">Features</h3>
@@ -2955,14 +2982,14 @@
 <li>Updated how <code>--binned_qual</code> works to add auto-detection if no actual binning schema is provided</li>
 <li>Added a new option <code>--common_names</code> to add translated species names to reports</li>
 </ul>
-<h3 id="bugfix">Bugfix</h3>
+<h3 id="bugfix_1">Bugfix</h3>
 <ul>
 <li>Long overdue fix of the HTML report for ONT data</li>
 <li>Fixed an issue with missing container image directives for docker/podman users</li>
 <li>Fixed an issue where HTML reports could not be generated for IonTorrent data</li>
 </ul>
 <h2 id="180">1.8.0</h2>
-<h3 id="bugfix_1">Bugfix</h3>
+<h3 id="bugfix_2">Bugfix</h3>
 <ul>
 <li>Updating Dada2 to version 1.38.0 throughout to fix missing support for binned quality scores when modelling errors</li>
 <li>The --binned_qual option now requires the actual binning schema (see documentation)</li>
@@ -3004,7 +3031,7 @@
 <ul>
 <li>Added the <code>-A</code> option to <code>fast_options</code> for all Illumina methods to prevent aggressive adapter detection</li>
 </ul>
-<h3 id="bugfix_2">Bugfix</h3>
+<h3 id="bugfix_3">Bugfix</h3>
 <ul>
 <li>Added the <code>-A -Q -L</code> options to <code>FASTP_METRICS</code> to prevent any trimming at this point of the workflow. Trimming is performed after primer detection with cutadapt.</li>
 <li>Reporting read length after trimming in the Illumina Workflow now uses the correct read files.</li>
@@ -3027,7 +3054,7 @@
 <ul>
 <li>Added a section on how to provide complete method configuration via JSON files. This can be used to share method that are not yet implemented as standards.</li>
 </ul>
-<h3 id="bugfix_3">Bugfix</h3>
+<h3 id="bugfix_4">Bugfix</h3>
 <ul>
 <li>fixed a bug leading to taxomies not being resolved by taxidtools for merged nodes after a taxonomy was pruned</li>
 <li>fixed an issue where Nextflow could not stage files from NCBI ftp servers by moving downloads to a discrete process</li>
@@ -3047,7 +3074,7 @@
 <ul>
 <li>Method documentation is now more explicit on the Illumina read length expectations.</li>
 </ul>
-<h3 id="bugfix_4">Bugfix:</h3>
+<h3 id="bugfix_5">Bugfix:</h3>
 <ul>
 <li>Fix a layout problem in the HTML reporting of taxonomy results</li>
 <li>Corrected the warning about potentially remaining primer sequences at the 3' end of reads so that it is correctly calculated and worded. There is a risk when insert size is <strong>lower</strong> than the read length.</li>
@@ -3086,7 +3113,7 @@ The database can still be used when provided as a custom database (see Documenta
 <li>Removed the <code>default</code> channel of all conda environments to circumvent licensing issues as far as possible.</li>
 <li>Improved checks on samplesheet structure.</li>
 </ul>
-<h3 id="bugfix_5">Bugfix</h3>
+<h3 id="bugfix_6">Bugfix</h3>
 <ul>
 <li>when using <code>--non_overlapping</code>, use default values of <code>--min_amplicon_size 0 --max_amplicon_size 1000</code> for the preclustering filtering step. Sequences are filtered using user input during the <code>HSP_MERGING</code> step. Overlapping read workflow is not affected.</li>
 <li>prevent adapter trimming by <code>fastp</code></li>
