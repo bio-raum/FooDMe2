@@ -8,6 +8,7 @@ include { VSEARCH_DEREPFULL }           from './../../modules/vsearch/derep'
 include { VSEARCH_FASTQFILTER }         from './../../modules/vsearch/fastqfilter'
 include { VSEARCH_FASTQFILTER_READS }   from './../../modules/vsearch/fastqfilter_reads'
 include { VSEARCH_CLUSTER_SIZE  }       from './../../modules/vsearch/cluster_size'
+include { VSEARCH_SORTBYSIZE }          from './../../modules/vsearch/sortbysize'
 include { VSEARCH_UCHIME_DENOVO }       from './../../modules/vsearch/uchime/denovo'
 include { HELPER_VSEARCH_STATS }        from './../../modules/helper/vsearch_stats'
 
@@ -122,8 +123,17 @@ workflow VSEARCH_WORKFLOW {
         VSEARCH_DEREPFULL.out.fasta
     )
     ch_versions = ch_versions.mix(VSEARCH_CLUSTER_SIZE.out.versions)
-    ch_otus = VSEARCH_CLUSTER_SIZE.out.fasta
     ch_reporting = ch_reporting.join(VSEARCH_CLUSTER_SIZE.out.fasta)
+
+    /*
+    Remove clusters below minimum size
+    */
+    VSEARCH_SORTBYSIZE(
+        VSEARCH_CLUSTER_SIZE.out.fasta
+    )
+    ch_otus = VSEARCH_SORTBYSIZE.out.fasta
+    ch_versions = ch_versions.mix(VSEARCH_SORTBYSIZE.out.versions)
+    ch_reporting = ch_reporting.join(VSEARCH_SORTBYSIZE.out.fasta)
 
     /*
     Detect chimeras denovo and remove from OTU set

@@ -101,7 +101,23 @@ jobs:
         run: |
           nextflow run main.nf -profile docker,github_test --outdir ./results --reference_base ./tests/refs --run_name test --input ./tests/data/samples_SE.tsv --primer_set "16S_ILM_ASU184_meat"
 
-  test_IL_Vsearch_docker:
+  test_IL_PE_Vsearch_docker:
+    name: Testing Illumina Vsearch workflow deployment (Docker)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Nextflow
+        uses: nf-core/setup-nextflow@v3
+        with:
+          version: 25.10.4
+
+      - name: Run the pipeline
+        run: |
+          nextflow run main.nf -profile docker,github_test --outdir ./results --vsearch --reference_base ./tests/refs --run_name test --input ./tests/data/samples.tsv --primer_set "16S_ILM_ASU184_meat"
+
+  test_IL_SE_Vsearch_docker:
     name: Testing Illumina Vsearch workflow deployment (Docker)
     runs-on: ubuntu-24.04
     steps:
@@ -116,7 +132,7 @@ jobs:
       - name: Run the pipeline
         run: |
           nextflow run main.nf -profile docker,github_test --outdir ./results --vsearch --reference_base ./tests/refs --run_name test --input ./tests/data/samples_SE.tsv --primer_set "16S_ILM_ASU184_meat"
-  
+
   test_ONT_docker:
     name: Testing ONT workflow deployment (Docker)
     runs-on: ubuntu-24.04

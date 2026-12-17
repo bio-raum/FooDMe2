@@ -9,7 +9,7 @@ process HELPER_VSEARCH_STATS {
         'quay.io/biocontainers/aminoextract:0.3.1--pyhdfd78af_0' }"
 
     input:
-    tuple val(meta), path(reads), path(filtreads), val(merged), val(filtered), path(clusters), path(nonchimera, stageAs: 'nonchim*/*' ) // Trimmed fastq, merged fastq, filtered fasta,non-chimeric fasta
+    tuple val(meta), path(reads), path(filtreads), val(merged), val(filtered), path(clusters), path(clusters_filt), path(nonchimera, stageAs: 'nonchim*/*' ) // Trimmed fastq, merged fastq, filtered fasta,non-chimeric fasta
 
     output:
     tuple val(meta), path('*.vsearch_stats.json'), emit: json
@@ -27,6 +27,7 @@ process HELPER_VSEARCH_STATS {
     vsearch_stats.py --sample_id $sample_id \
         $raw_opt $in_opt $merge_opt $filter_opt \
         --clusters $clusters \
+        --clusters_filt $clusters_filt \
         --nonchimera $nonchimera \
         --output ${prefix}.vsearch_stats.json
 

@@ -15,6 +15,7 @@ parser.add_argument("--fwdfilt", help="Path to forward filtered reads fastq", ty
 parser.add_argument("--merged", help="Path to merged reads fastq", type=str)
 parser.add_argument("--filtered", help="Path to filtered reads fasta", type=str)
 parser.add_argument("--clusters", help="Path to clusters fasta", type=str)
+parser.add_argument("--clusters_filt", help="Path to size-filtered clusters fasta", type=str)
 parser.add_argument("--nonchimera", help="Path to non-chimeric reads fasta", type=str)
 parser.add_argument("--output", type=str)
 args = parser.parse_args()
@@ -44,7 +45,7 @@ def count_reads_from_clusters(path):
     return n
 
 
-def main(sample, fwd, fwdfilt, merged, filtered, clusters, nonchimera, output):
+def main(sample, fwd, fwdfilt, merged, filtered, clusters, clusters_filt, nonchimera, output):
     outdict = {
         sample: {
             "reads_tracking": {},
@@ -85,11 +86,18 @@ def main(sample, fwd, fwdfilt, merged, filtered, clusters, nonchimera, output):
     outdict[sample]["reads_loss"]["cluster_fail"] = filter_length - clustered_reads
     outdict[sample]["otus_tracking"]["cluster_pass"] = nclusters
 
+    # filtered clusters
+    cluster_filt_reads = count_reads_from_clusters(clusters_filt)
+    n_cluster_filt = count_reads(clusters_filt, fmt='fasta')
+    outdict[sample]["reads_tracking"]["size_filtered_clusters"] = cluster_filt_reads
+    outdict[sample]["reads_loss"]["size_filtered_clusters"] = clustered_reads- cluster_filt_reads
+    outdict[sample]["otus_tracking"]["size_filtered_clusters"] = n_cluster_filt
+
     # Non-chimeric reads
     non_chimeric = count_reads_from_clusters(nonchimera)
     nclusters_non_chimeric = count_reads(nonchimera, fmt="fasta")
     outdict[sample]["reads_tracking"]["chimeras_pass"] = non_chimeric
-    outdict[sample]["reads_loss"]["filtered_chimeras"] = clustered_reads - non_chimeric
+    outdict[sample]["reads_loss"]["filtered_chimeras"] = cluster_filt_reads - non_chimeric
     outdict[sample]["otus_tracking"]["chimeras_pass"] = nclusters_non_chimeric
 
 
@@ -109,12 +117,13 @@ def main(sample, fwd, fwdfilt, merged, filtered, clusters, nonchimera, output):
 
 if __name__ == '__main__':
     main(
-        args.sample_id, 
-        args.fwd, 
-        args.fwdfilt, 
-        args.merged, 
-        args.filtered, 
-        args.clusters, 
-        args.nonchimera, 
+        args.sample_id,
+        args.fwd,
+        args.fwdfilt,
+        args.merged,
+        args.filtered,
+        args.clusters,
+        args.clusters_filt,
+        args.nonchimera,
         args.output
     )
