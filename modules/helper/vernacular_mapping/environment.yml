@@ -1,0 +1,7 @@
+name: helper_vernacular_mapping
+channels:
+  - conda-forge
+  - bioconda
+  
+dependencies:
+  - conda-forge::taxidtools=3.2.1

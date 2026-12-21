@@ -1,6 +1,7 @@
 include { BLAST_BLASTN }                    from './../../modules/blast/blastn'
 include { HELPER_BLAST_FILTER_BITSCORE }    from './../../modules/helper/blast_filter_bitscore'
 include { HELPER_FILTER_TAXONOMY }          from './../../modules/helper/filter_taxonomy'
+include { HELPER_VERNACULAR_MAPPING }       from './../../modules/helper/vernacular_mapping'
 include { BLAST_TAXONOMY_FROM_DB }          from './../../modules/helper/blast_taxonomy_from_db'
 include { HELPER_FIND_CONSENSUS }           from './../../modules/helper/find_consensus'
 include { HELPER_CREATE_BLAST_MASK }        from './../../modules/helper/create_blast_mask'
@@ -17,7 +18,8 @@ workflow BLAST_TAXONOMY {
     taxdump     // [ nodes, rankedlineage, merged ]
     taxdb       // [ taxdb folder ]
     block_list  // [ blocklist ]
-    common_names // A translation between taxid and translated name
+    // common_names // A translation between taxid and translated name
+    catalogueoflife // [VernacularName, NameUsage]
 
     main:
 
@@ -35,6 +37,15 @@ workflow BLAST_TAXONOMY {
         params.taxid_filter
     )
     ch_tax_json = ch_tax_json.mix(HELPER_FILTER_TAXONOMY.out.json)
+    ch_col_with_tax  = catalogueoflife.combine(HELPER_FILTER_TAXONOMY.out.json)
+
+    /*
+    Create Vernacular name mapping
+    */
+    HELPER_VERNACULAR_MAPPING(
+        ch_col_with_tax ,
+        params.vernacular_name
+    )
 
     /*
     Get all tax ids from this Blast database
@@ -131,7 +142,7 @@ workflow BLAST_TAXONOMY {
     */
     HELPER_SAMPLE_COMPO(
         HELPER_FIND_CONSENSUS.out.json,
-        common_names
+        HELPER_VERNACULAR_MAPPING.out.tsv
     )
     ch_versions = ch_versions.mix(HELPER_BLAST_STATS.out.versions)
 

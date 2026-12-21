@@ -1,0 +1,7 @@
+name: extract_col
+channels:
+  - conda-forge
+  - bioconda
+  
+dependencies:
+  - unzip
