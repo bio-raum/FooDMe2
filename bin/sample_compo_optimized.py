@@ -23,17 +23,15 @@ def load_tax_lookup(tax_lookup_file):
     tax_lookup = {}
     try:
         with open(tax_lookup_file, 'r', encoding="utf-8-sig") as f:
-            header = f.readline().rstrip('\r\n').split("\t")
+            f.readline()
             for line in f:
                 if not line.strip():
                     continue
-
                 parts = line.rstrip('\r\n').split('\t')
                 tax_lookup[parts[0]] = parts[-1]  # taxid in first col, vernacular name in last. 
 
     except Exception as e:
         print(f"Warning: Could not load tax lookup file {tax_lookup_file}: {e}")
-
     return tax_lookup
 
 

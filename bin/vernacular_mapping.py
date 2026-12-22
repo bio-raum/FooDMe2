@@ -24,15 +24,15 @@ def main(lang, taxonomy, vernacular, names, out):
     vernacular_map = {}
     with open(vernacular, "r") as f:
         for line in f.readlines():
-            l = line.split("\t")
-            if l[4] == lang:
+            li = line.split("\t")
+            if li[4] == lang:
                 vernacular_map.setdefault(l[0], set()).add(l[3])  # {ID: {vernacular1, vernacular2, ...}}
 
     sciname_map = {}
     with open(names, "r") as f:
         for line in f.readlines():
-            l = line.split("\t")
-            sciname_map.setdefault(l[7], set()).add(l[0])  # {sciname: {ID1, ID2, ...}}
+            li = line.split("\t")
+            sciname_map.setdefault(l[7], set()).add(li[0])  # {sciname: {ID1, ID2, ...}}
 
     with open(out, "w") as fo:
         fo.write("tax_id\tscientific_name\tvernacular_names\n")
