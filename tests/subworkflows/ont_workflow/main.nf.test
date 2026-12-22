@@ -19,7 +19,7 @@ nextflow_workflow {
                 // input[0] = file("test-file.txt")
                 input[0] = channel.of([ [sample_id:'ONT_Meta', single_end:true], [ file("${projectDir}/tests/data/ont/ONT_meat_simulated_HAC.fastq.gz")] ])
                 input[1] = channel.of(file("${projectDir}/assets/primers/16S_ASU184.fasta"))
-                input[2] = channel.of(file("${projectDir}/tests/refs/foodme2/1.4/databases/lrna/lrna.fasta"))
+                input[2] = channel.of(file("${projectDir}/tests/refs/foodme2/1.9/databases/lrna/lrna.fasta"))
                 """
             }
         }
