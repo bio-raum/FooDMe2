@@ -1,9 +1,6 @@
 name: Test successful pipeline deployment and  execution using test profile
 
-# Run the workflow when:
-#  - a pull request is made
-
-on:
+on: 
   push:
     branches:
       - main
@@ -15,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+	contents: read
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true # setup-apptainer has not update for Node24
