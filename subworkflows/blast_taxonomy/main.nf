@@ -1,6 +1,7 @@
 include { BLAST_BLASTN }                    from './../../modules/blast/blastn'
 include { HELPER_BLAST_FILTER_BITSCORE }    from './../../modules/helper/blast_filter_bitscore'
 include { HELPER_FILTER_TAXONOMY }          from './../../modules/helper/filter_taxonomy'
+include { HELPER_VERNACULAR_MAPPING }       from './../../modules/helper/vernacular_mapping'
 include { BLAST_TAXONOMY_FROM_DB }          from './../../modules/helper/blast_taxonomy_from_db'
 include { HELPER_FIND_CONSENSUS }           from './../../modules/helper/find_consensus'
 include { HELPER_CREATE_BLAST_MASK }        from './../../modules/helper/create_blast_mask'
@@ -10,6 +11,7 @@ include { HELPER_SAMPLE_COMPO }             from './../../modules/helper/sample_
 include { HELPER_ASSIGNEMENT_MULTIQC }      from './../../modules/helper/assignement_multiqc'
 include { HELPER_BLAST_HSP_MERGER }         from './../../modules/helper/blast_hsp_merger'
 
+
 workflow BLAST_TAXONOMY {
     take:
     otus        // [ meta, fasta ]
@@ -18,12 +20,14 @@ workflow BLAST_TAXONOMY {
     taxdb       // [ taxdb folder ]
     block_list  // [ blocklist ]
     common_names // A translation between taxid and translated name
+    catalogueoflife // [VernacularName, NameUsage]
 
     main:
 
     ch_versions = channel.from([])
     ch_qc_files = channel.from([])
     ch_tax_json = channel.from([])
+    ch_vernacular = channel.from([])
 
     /*
     Take the NCBI taxonomy and create a
@@ -35,6 +39,7 @@ workflow BLAST_TAXONOMY {
         params.taxid_filter
     )
     ch_tax_json = ch_tax_json.mix(HELPER_FILTER_TAXONOMY.out.json)
+    ch_col_with_tax  = catalogueoflife.combine(HELPER_FILTER_TAXONOMY.out.json) 
 
     /*
     Get all tax ids from this Blast database
@@ -129,9 +134,23 @@ workflow BLAST_TAXONOMY {
     /*
     Sample composition
     */
+    if (params.common_names) {
+        ch_vernacular = channel.value(common_names)
+    } else {
+        /*
+        Create Vernacular name mapping
+        */
+        HELPER_VERNACULAR_MAPPING(
+            ch_col_with_tax ,
+            params.vernacular_lang
+        )
+        
+        ch_vernacular = HELPER_VERNACULAR_MAPPING.out.tsv.first()
+    }
+
     HELPER_SAMPLE_COMPO(
         HELPER_FIND_CONSENSUS.out.json,
-        common_names
+        ch_vernacular
     )
     ch_versions = ch_versions.mix(HELPER_BLAST_STATS.out.versions)
 

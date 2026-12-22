@@ -110,6 +110,9 @@ workflow FOODME2 {
             tax_merged          = file(params.references.taxonomy.merged, checkIfExists: true)         // ncbi merged file
             ch_tax_files        = channel.of([ tax_nodes, tax_rankedlineage, tax_merged ])
             ch_taxdb            = channel.fromPath(params.references.taxonomy.taxdb, checkIfExists: true)
+            varnacularname      = file(params.references.taxonomy.vernacularCOL, checkIfExists: true)
+            nameusage           = file(params.references.taxonomy.namesCOL, checkIfExists: true)
+            ch_catalogueoflife  = channel.of([ varnacularname, nameusage ])
         }
 
     }
@@ -215,7 +218,8 @@ workflow FOODME2 {
         ch_tax_files.collect(),
         ch_taxdb.collect(),
         ch_blocklist.collect(),
-        common_names
+        common_names,
+        ch_catalogueoflife.collect()
     )
     ch_versions    = ch_versions.mix(BLAST_TAXONOMY.out.versions)
     ch_consensus   = ch_consensus.mix(BLAST_TAXONOMY.out.consensus)

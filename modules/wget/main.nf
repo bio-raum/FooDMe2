@@ -22,7 +22,7 @@ process WGET {
 
     script:
     def args  = task.ext.args ?: ''
-    def local = url.split("/")[-1]
+    def local = url.split("/")[-1].split("\\?")[0]
     """
 
     if [ -z "\${HTTPS_PROXY+x}" ]; then
@@ -33,7 +33,7 @@ process WGET {
 
     echo Using \$PROXY_OPTIONS
 
-    wget \$PROXY_OPTIONS $args -O $local $url 
+    wget \$PROXY_OPTIONS $args -O $local "$url"
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

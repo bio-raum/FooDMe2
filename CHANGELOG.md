@@ -4,6 +4,7 @@
 
   - Migrated the entirety of the DADA2 workflow to use `dada2-rs`, a Rust re-implementation of DADA2. The workflow is now noticeably faster.
   - Improved error logging, reads tracking, and reporting of the DADA2 and VSEARCH worfkflows.
+  - Can now provide a three-letter language code (ISO 639) to `--vernacular_lang` to have the vernacular names in the langugage of your choosing. Alternatively, providing a TSV file to `--common_names` will try to map taxids (first col) to vernacular names (last column).
 
 ### Documentation
 
@@ -11,8 +12,8 @@
 
 ### Bugfix
 
-  - VSERCH post-merging filtering now correctly uses the `amplicon_max_length` and `amplicon_min_length` parameters
-  - Reverted VSEARCH worfklow using `UNOISE` to using `CLUSTER_SIZE` in order to run an identity-based clustering using the `cluster_id` parameter, as written in the documentation.
+  - VSERCH post-merging filtering now correctly uses the `--amplicon_max_length` and `--amplicon_min_length` parameters
+  - Reverted VSEARCH worfklow using `UNOISE` to using `CLUSTER_SIZE` in order to run an identity-based clustering using the `--cluster_id` parameter, as written in the documentation.
 
 ## 1.8.1
 
