@@ -26,13 +26,13 @@ def main(lang, taxonomy, vernacular, names, out):
         for line in f.readlines():
             li = line.split("\t")
             if li[4] == lang:
-                vernacular_map.setdefault(l[0], set()).add(l[3])  # {ID: {vernacular1, vernacular2, ...}}
+                vernacular_map.setdefault(li[0], set()).add(li[3])  # {ID: {vernacular1, vernacular2, ...}}
 
     sciname_map = {}
     with open(names, "r") as f:
         for line in f.readlines():
             li = line.split("\t")
-            sciname_map.setdefault(l[7], set()).add(li[0])  # {sciname: {ID1, ID2, ...}}
+            sciname_map.setdefault(li[7], set()).add(li[0])  # {sciname: {ID1, ID2, ...}}
 
     with open(out, "w") as fo:
         fo.write("tax_id\tscientific_name\tvernacular_names\n")

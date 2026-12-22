@@ -28,7 +28,7 @@ def load_tax_lookup(tax_lookup_file):
                 if not line.strip():
                     continue
                 parts = line.rstrip('\r\n').split('\t')
-                tax_lookup[parts[0]] = parts[-1]  # taxid in first col, vernacular name in last. 
+                tax_lookup[parts[0]] = parts[-1]  # taxid in first col, vernacular name in last.
 
     except Exception as e:
         print(f"Warning: Could not load tax lookup file {tax_lookup_file}: {e}")
