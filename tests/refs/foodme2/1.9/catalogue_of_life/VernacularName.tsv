@@ -1,1 +1,3 @@
 col:taxonID     col:sourceID    col:name        col:transliteration     col:language    col:preferredcol:country      col:area        col:sex col:referenceID col:remarks     col:modified    col:modifiedByclb:merged
+MLQ5	2144	domesticated cattle	domesticated cattle	eng									false
+MLQ5	2144	feral cattle	feral cattle	eng									false
