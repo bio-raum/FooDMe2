@@ -1,5 +1,9 @@
 ## dev
 
+### BREAKING CHANGES!
+
+This update requires a new verison of the references (1.9). Install it with `--build_references` before running the pipeline.
+
 ### Features
 
   - Migrated the entirety of the DADA2 workflow to use `dada2-rs`, a Rust re-implementation of DADA2. The workflow is now noticeably faster.
