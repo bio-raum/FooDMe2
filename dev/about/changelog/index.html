@@ -2966,6 +2966,7 @@
 <ul>
 <li>Migrated the entirety of the DADA2 workflow to use <code>dada2-rs</code>, a Rust re-implementation of DADA2. The workflow is now noticeably faster.</li>
 <li>Improved error logging, reads tracking, and reporting of the DADA2 and VSEARCH worfkflows.</li>
+<li>Can now provide a three-letter language code (ISO 639) to <code>--vernacular_lang</code> to have the vernacular names in the langugage of your choosing. Alternatively, providing a TSV file to <code>--common_names</code> will try to map taxids (first col) to vernacular names (last column).</li>
 </ul>
 <h3 id="documentation">Documentation</h3>
 <ul>
@@ -2973,8 +2974,8 @@
 </ul>
 <h3 id="bugfix">Bugfix</h3>
 <ul>
-<li>VSERCH post-merging filtering now correctly uses the <code>amplicon_max_length</code> and <code>amplicon_min_length</code> parameters</li>
-<li>Reverted VSEARCH worfklow using <code>UNOISE</code> to using <code>CLUSTER_SIZE</code> in order to run an identity-based clustering using the <code>cluster_id</code> parameter, as written in the documentation.</li>
+<li>VSERCH post-merging filtering now correctly uses the <code>--amplicon_max_length</code> and <code>--amplicon_min_length</code> parameters</li>
+<li>Reverted VSEARCH worfklow using <code>UNOISE</code> to using <code>CLUSTER_SIZE</code> in order to run an identity-based clustering using the <code>--cluster_id</code> parameter, as written in the documentation.</li>
 </ul>
 <h2 id="181">1.8.1</h2>
 <h3 id="features_1">Features</h3>
