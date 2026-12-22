@@ -19,3 +19,4 @@ dependencies:
   - bokeh=3.6.0
   - plotly=5.24.1
   - itables=2.2.2
+  - dart-sass=1.98.0
