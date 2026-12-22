@@ -3,6 +3,7 @@
 ### BREAKING CHANGES!
 
 This update requires a new verison of the references (1.9). Install it with `--build_references` before running the pipeline.
+  - Now fetches VernacularName.tsv and NameUsage.tsv from the latest Catalogue of Life extended archive
 
 ### Features
 
