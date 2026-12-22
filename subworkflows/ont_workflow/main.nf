@@ -119,7 +119,7 @@ workflow ONT_WORKFLOW {
     }
 
     if (params.ont_clustering) {
-        // Create pseudo OTUS via mapping and consensus building
+        // Create pseudo OTUS via clustering
         ONT_CLUSTERING(
             FASTPLONG_TRIM.out.reads
         )

@@ -1,0 +1,33 @@
+nextflow_process {
+
+    name "Test Process HELPER_ONT_MAPPING_REPORT"
+    script "modules/helper/ont_mapping_report/main.nf"
+    process "HELPER_ONT_MAPPING_REPORT"
+
+    test("Should run without failures") {
+
+        when {
+            params {
+                // define parameters here. Example:
+                // outdir = "tests/results"
+            }
+            process {
+                """
+                // define inputs of the process here. Example:
+                // input[0] = file("test-file.txt")
+                input[0] = channel.of([ [sample_id: "ont-test"], [file("${projectDir}/tests/data/ont/mapping/ONT_meat_simulated_HAC.before.stats.txt"), file("${projectDir}/tests/data/ont/mapping/ONT_meat_simulated_HAC.after.stats.txt")] ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            with(process.out.json) {
+                assert path(get(0).get(1)).md5 == "a0f84f77fe27df2970b13295bdcbb659"
+            }
+            
+        }
+
+    }
+
+}

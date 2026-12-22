@@ -48,8 +48,8 @@ def main(output):
 
     # Track cell positions
     row = 0
-    ws.append(["Sample", "Taxon", "Translation", "Percentage", "Reads", "Cluster IDs"])
-    for r in ws["A1:E1"]:
+    ws.append(["Sample", "Taxon", "Vernacular", "Percentage", "Reads", "Cluster IDs"])
+    for r in ws["A1:F1"]:
         for cell in r:
             cell.font = ft
     this_sample = ""
@@ -72,7 +72,7 @@ def main(output):
             row += 1
             name = hit["name"]
             perc = round(float(hit["proportion"]), 4) * 100
-            translation = hit["common_translated"]
+            translation = hit["vernacular_name"]
             reads = hit["reads"]
             cluster_ids = hit["cluster_ids"]
 

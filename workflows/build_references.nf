@@ -2,6 +2,7 @@
 Include Modules
 */
 include { UNZIP as UNZIP_MIDORI }           from './../modules/unzip'
+include { HELPER_EXTRACT_COL }              from './../modules/helper/extract_col'
 include { GUNZIP as GUNZIP_TAXONOMY }       from './../modules/gunzip'
 include { GUNZIP as GUNZIP_REFSEQ }         from './../modules/gunzip'
 include { HELPER_FORMAT_MIDORI }            from './../modules/helper/format_midori'
@@ -10,6 +11,7 @@ include { UNTAR as UNTAR_TAXONOMY }         from './../modules/untar'
 include { UNTAR as UNTAR_NCBI }             from './../modules/untar'
 include { HELPER_FORMAT_GENBANK_TAXIDS }    from './../modules/helper/format_genbank_taxids'
 include { WGET as WGET_NCBI }               from './../modules/wget'
+include { WGET as WGET_COL }               from './../modules/wget'
 include { HELPER_INSTALL_GENBANK }          from './../modules/helper/install_genbank'
 include { HELPER_DOWNLOAD_MIDORI_RELEASE }  from './../modules/helper/download_midori_release'
 
@@ -26,7 +28,7 @@ workflow BUILD_REFERENCES {
     */
     taxdb   = channel.from(params.references.taxonomy.taxdb_url)
     taxdump = channel.from(params.references.taxonomy.taxdump_url)
-    taxid   = channel.from(params.references.taxonomy.taxid_url)    
+    taxid   = channel.from(params.references.taxonomy.taxid_url)
 
     ch_ncbi_files = channel.from([])
     database_files = []
@@ -80,6 +82,15 @@ workflow BUILD_REFERENCES {
     }.set { ch_ncbi_by_type }
 
     ch_files = ch_files.mix(ch_ncbi_by_type.db)
+
+    /*
+    Catalog of Life files are needed to map scientific names to their local vernacular names
+    */
+    col = channel.from(params.references.taxonomy.col_url)
+    .map { url -> tuple([ id: "col" ], url) }
+
+    WGET_COL(col)
+    HELPER_EXTRACT_COL(WGET_COL.out.download)
 
     // Download Midori data for the specified release
     // from Zenodo

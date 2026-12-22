@@ -9,10 +9,11 @@ on:
       - opened
     branches:
       - main
-  pull_request_target:
-    branches:
-      - main
   workflow_dispatch:
+
+
+permissions:
+  contents: read
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true # setup-apptainer has not update for Node24

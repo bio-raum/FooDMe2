@@ -110,6 +110,9 @@ workflow FOODME2 {
             tax_merged          = file(params.references.taxonomy.merged, checkIfExists: true)         // ncbi merged file
             ch_tax_files        = channel.of([ tax_nodes, tax_rankedlineage, tax_merged ])
             ch_taxdb            = channel.fromPath(params.references.taxonomy.taxdb, checkIfExists: true)
+            varnacularname      = file(params.references.taxonomy.vernacularCOL, checkIfExists: true)
+            nameusage           = file(params.references.taxonomy.namesCOL, checkIfExists: true)
+            ch_catalogueoflife  = channel.of([ varnacularname, nameusage ])
         }
 
     }
@@ -215,7 +218,8 @@ workflow FOODME2 {
         ch_tax_files.collect(),
         ch_taxdb.collect(),
         ch_blocklist.collect(),
-        common_names
+        common_names,
+        ch_catalogueoflife.collect()
     )
     ch_versions    = ch_versions.mix(BLAST_TAXONOMY.out.versions)
     ch_consensus   = ch_consensus.mix(BLAST_TAXONOMY.out.consensus)
@@ -261,8 +265,8 @@ def set_blast_db(database) {
     }
     def blast_db = file(params.references.databases[database].blast_db, checkIfExists: true)
 
-    if (params.ont && !params.references.databases[database].fasta) {
-        log.warn "We do not have a FASTA version of this database; it is not currently possible to use it in combination with Nanopore data."
+    if (params.ont && !params.ont_clustering && !params.references.databases[database].fasta) {
+        log.warn "We do not have a FASTA version of this database; it is not currently possible to use it with nanopore read mapping.\nConsider switching to ONT clustering (--ont_clustering)."
         System.exit(1)
     }
     

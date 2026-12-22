@@ -19,7 +19,7 @@ process VSEARCH_SORTBYSIZE {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: meta.sample_id
 
-    sorted = prefix + '.filtered.fasta'
+    sorted = prefix + '.filtered_size.fasta'
 
     """
     vsearch --sortbysize $fasta --output $sorted \

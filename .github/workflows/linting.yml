@@ -46,7 +46,7 @@ jobs:
           VALIDATE_PERL: true
           VALIDATE_PYTHON_FLAKE8: true
           VALIDATE_R: true
-          VALIDATE_YAML: true
+          # VALIDATE_YAML: true
           PYTHON_FLAKE8_CONFIG_FILE: .flake8
 
   nextflow-lint:

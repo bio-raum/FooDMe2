@@ -40,8 +40,10 @@ nav:
     - Software: about/software.md
     - License: about/license.md
     - Legal notes: about/legal.md
+    - AI use: about/ai.md
 
 theme:
+  variant: modern
   name: material
   custom_dir: docs/overrides
   logo: img/pipelinelogo.png

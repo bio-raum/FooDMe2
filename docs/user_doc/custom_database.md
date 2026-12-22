@@ -1,6 +1,6 @@
 # Creating a custom database
 
-FooDMe2 supplies users with a range of (versioned) reference databases to analyse their metabarcoding data against. However, we understand that some users already have their own (potentially curated) databases and would like to use it with FooDMe2. The instructions below are meant to help you with this process. 
+FooDMe2 supplies users with a range of (versioned) reference databases to analyse their metabarcoding data against. However, we understand that some users already have their own (potentially curated) databases and would like to use them with FooDMe2. The instructions below are meant to help you with this process. 
 
 ## Disclaimer
 

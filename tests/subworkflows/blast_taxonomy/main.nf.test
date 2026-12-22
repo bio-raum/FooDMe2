@@ -15,11 +15,12 @@ nextflow_workflow {
                 """
                 // define inputs of the workflow here. Example:
                 input[0] = channel.of( [ [sample_id:'Lasagne_clean'], file("${projectDir}/tests/data/Lasagne_clean_ASVs.fasta")] )
-                input[1] = channel.of( [ [database:'lrna', version:'Genbank 267'], file("${projectDir}/tests/refs/foodme2/1.4/databases/lrna") ] )
-                input[2] = channel.of( [ file("${projectDir}/tests/refs/foodme2/1.4/new_taxdump/nodes.dmp"), file("${projectDir}/tests/refs/foodme2/1.4/new_taxdump/rankedlineage.dmp"), file("${projectDir}/tests/refs/foodme2/1.4/new_taxdump/merged.dmp")])
-                input[3] = file("${projectDir}/tests/refs/foodme2/1.4/taxdb")
+                input[1] = channel.of( [ [database:'lrna', version:'Genbank 267'], file("${projectDir}/tests/refs/foodme2/1.9/databases/lrna") ] )
+                input[2] = channel.of( [ file("${projectDir}/tests/refs/foodme2/1.9/new_taxdump/nodes.dmp"), file("${projectDir}/tests/refs/foodme2/1.9/new_taxdump/rankedlineage.dmp"), file("${projectDir}/tests/refs/foodme2/1.9/new_taxdump/merged.dmp")])
+                input[3] = file("${projectDir}/tests/refs/foodme2/1.9/taxdb")
                 input[4] = channel.of(file("${projectDir}/assets/blocklist.txt"))
                 input[5] = channel.of(false)
+                input[6] = channel.of( [ file("${projectDir}/tests/refs/foodme2/1.9/catalogue_of_life/VernacularName.tsv"), file("${projectDir}/tests/refs/foodme2/1.9/catalogue_of_life/NameUsage.tsv") ] )
                 """
             }
         }
@@ -28,7 +29,7 @@ nextflow_workflow {
             assert workflow.success
             with(workflow.out.composition_json) {
                 with(get(0)) {
-                    assert path(get(1)).md5 == "1a1c3371b4098fabeac55b54e9dd71c5"
+                    assert path(get(1)).md5 == "132a1466cfc8c4fdeb636882dfc546bd"
                  }
             }
             with(workflow.out.consensus) {

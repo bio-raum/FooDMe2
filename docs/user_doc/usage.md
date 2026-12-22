@@ -97,7 +97,7 @@ where `myprofile` can either be a site-specific config file or one of the built-
     
     Please understand that this mode cannot be guaranteed to always detect the true binning as it can only go by what quality bins it sees in the first 10.000 reads.
 
-    2) Specify the actual binning use (if the automatic detection does not correctly find the real binning)
+    2) Specify the actual binning used (if the automatic detection does not correctly find the real binning)
 
     For example, assuming the basecaller used phred scores 12, 24 and 40 for binning
 
@@ -113,18 +113,6 @@ where `myprofile` can either be a site-specific config file or one of the built-
     !!! tip Performance
 
         Please be aware that running with binned qualities is going to create a (potentially significant) performance cost on the error modelling. 
-
-`--common_names` [ default = null]
-
-:   An optional lookup table to annotate results with common species names (in your language of choice). The table requires the following TSV format to work:
-
-    | tax_id | scientific_name | common_name | translation |
-    | ------ | --------------- | ----------- | ----------- |
-    | 1234   | Equus unicornis | Unicorn | Einhorn |
-
-    We do not provide official dictionaries for this command line option. If you wish to create your own list, you can look, for example, at [GBIF](https://www.gbif.org/) and combine the information from the venacular lookup table with e.g. a LLM (large-language model) to provide additional translations. 
-
-    For the English and  German languages, we include a proof-of-principle produced in this manner with this code base under `assets/translations_EN.tsv` and `assets/translations_DE.tsv`.
 
 `--input samples.tsv` [default = null]
 
@@ -230,6 +218,27 @@ where `myprofile` can either be a site-specific config file or one of the built-
 `--run_name Fubar` [default = null]
 
 :   A mandatory name for this run, to be included with the result files.
+
+### Vernacular names
+
+`--vernacular_lang` [ default = 'eng' ]
+
+:   Provide a three-letter language code (ISO 639) to output vernacular taxa names in the outputs.
+    The names are extracted for the [Catalogue of Life database](https://www.catalogueoflife.org) and are available for a very large choice of languages. Taxa coverage can vary a lot between according to languages and families. Check the `--common_names` option for an alternative.
+
+`--common_names` [ default = null]
+
+:   An optional lookup table to annotate results with common species names (in your language of choice). The table requires the following TSV format to work:
+
+    | tax_id | scientific_name | common_name | translation |
+    | ------ | --------------- | ----------- | ----------- |
+    | 1234   | Equus unicornis | Unicorn | Einhorn |
+
+    We do not provide official dictionaries for this command line option. If you wish to create your own list, you can look, for example, at [GBIF](https://www.gbif.org/) and combine the information from the venacular lookup table with e.g. a LLM (large-language model) to provide additional translations. 
+
+    For the English and  German languages, we include a proof-of-principle produced in this manner with this code base under `assets/translations_EN.tsv` and `assets/translations_DE.tsv`.
+
+    Providing this parameter will override the `--vernacular_lang` parameter.
 
 ### PCR primers
 
@@ -495,3 +504,11 @@ it. Make sure to re-set any options you want to keep.
 `--blast_task` [ default = 'megablast']
 
 :   BLAST algorithm to use. Use 'blastn' for very short amplicons (<~30 nt). Since 'megablast' word size is 28nt is will likely not return results for amplicons shorter than that. In this case prefer 'blastn' that has a word size of 11.
+
+### ONT options
+
+Pipeline options specifically for ONT data. 
+
+`--ont_clustering` [ default = false ]
+
+:   Generate ONT OTUs using read clustering with [SAVONT](https://github.com/bluenote-1577/savont). Else, OTUs will be generated using a mapping-based approach. Note that some databases can only be used when setting `--ont_clustering` to true. 
