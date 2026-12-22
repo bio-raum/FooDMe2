@@ -35,7 +35,7 @@ workflow FOODME2 {
     ch_tax_files = channel.from([])
     ch_taxdb   = channel.from([])
     ch_reporting = channel.from([])
-    // common_names = params.common_names ? file(params.common_names, checkIfExists: true) : false
+    common_names = params.common_names ? file(params.common_names, checkIfExists: true) : false
 
     pipeline_info = channel.fromPath(dumpParametersToJSON(params.outdir)).collect()
 
@@ -218,7 +218,7 @@ workflow FOODME2 {
         ch_tax_files.collect(),
         ch_taxdb.collect(),
         ch_blocklist.collect(),
-        // common_names
+        common_names,
         ch_catalogueoflife.collect()
     )
     ch_versions    = ch_versions.mix(BLAST_TAXONOMY.out.versions)

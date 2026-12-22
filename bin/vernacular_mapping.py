@@ -32,17 +32,14 @@ def main(lang, taxonomy, vernacular, names, out):
     with open(names, "r") as f:
         for line in f.readlines():
             l = line.split("\t")
-            sciname_map[l[7]] = l[0]  # {sciname: ID}
+            sciname_map.setdefault(l[7], set()).add(l[0])  # {sciname: {ID1, ID2, ...}}
 
     with open(out, "w") as fo:
         fo.write("tax_id\tscientific_name\tvernacular_names\n")
         for taxid in tax:
             sciname = tax[taxid].name
-            id = sciname_map.get(sciname, None)
-            if id:
-                vernacular_names = vernacular_map.get(id, ["not available"])
-            else:
-                vernacular_names = ["not available"]
+            ids = sciname_map.get(sciname, ())
+            vernacular_names = {name for id in ids for name in vernacular_map.get(id, ())} or {"not available"}
             fo.write(f"{taxid}\t{sciname}\t{'; '.join(vernacular_names)}\n")
 
 

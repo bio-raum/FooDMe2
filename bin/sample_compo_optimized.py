@@ -6,6 +6,15 @@ import json
 import pandas as pd
 
 
+parser = argparse.ArgumentParser(description="Script options")
+parser.add_argument("--json", help="Path to blast report as json with delta-bitscore values")
+parser.add_argument("--sample_id", help="sample name")
+parser.add_argument("--output_tsv")
+parser.add_argument("--output_json")
+parser.add_argument("--tax_lookup", help="Path to tabular file with taxid and common english name columns")
+args = parser.parse_args()
+
+
 def load_tax_lookup(tax_lookup_file):
     """Load taxid to common english name mapping from file"""
     if not tax_lookup_file:
@@ -20,22 +29,8 @@ def load_tax_lookup(tax_lookup_file):
                     continue
 
                 parts = line.rstrip('\r\n').split('\t')
-                this_data = dict(zip(header, parts))
+                tax_lookup[parts[0]] = parts[-1]  # taxid in first col, vernacular name in last. 
 
-                tax_id = this_data["tax_id"]
-                # Handle existing entries with translations
-                if ("translation" in header) and (tax_id in tax_lookup):
-                    existing_entry = tax_lookup[tax_id]
-                    existing_translation = existing_entry.get("translation", "")
-                    new_translation = this_data["translation"]
-
-                    if isinstance(existing_translation, list):
-                        existing_translation.append(new_translation)
-                    else:
-                        existing_translation = [existing_translation, new_translation]
-                    this_data["translation"] = existing_translation
-
-                tax_lookup[tax_id] = this_data
     except Exception as e:
         print(f"Warning: Could not load tax lookup file {tax_lookup_file}: {e}")
 
@@ -77,44 +72,25 @@ def create_results_data(size, cluster_names, rank, name, total, sample):
 
 def add_taxonomic_info(results, tax_lookup):
     """Add common english name and translation info to results"""
-    MISSING_ENTRY = "not_available"
+    MISSING_ENTRY = "not available"
     for entry in results:
         taxid = entry["taxid"]
-        if taxid in tax_lookup:
-            entry["common_english"] = tax_lookup[taxid].get("common_name", MISSING_ENTRY)
-
-            translations = tax_lookup[taxid].get("translation", MISSING_ENTRY)
-            if isinstance(translations, list):
-                clean_list = [x for x in translations if len(x) > 0]
-                entry["common_translated"] = "|".join(list(set(clean_list)))
-            else:
-                entry["common_translated"] = translations
-        else:
-            entry["common_english"] = MISSING_ENTRY
-            entry["common_translated"] = MISSING_ENTRY
+        translations = tax_lookup.get(taxid, MISSING_ENTRY)
+        entry["vernacular_name"] = translations
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Script options")
-    parser.add_argument("--json", help="Path to blast report as json with delta-bitscore values")
-    parser.add_argument("--sample_id", help="sample name")
-    parser.add_argument("--output_tsv")
-    parser.add_argument("--output_json")
-    parser.add_argument("--tax_lookup", help="Path to tabular file with taxid and common english name columns")
-
-    args = parser.parse_args()
-
+def main(json_in, sample_id, output_tsv, output_json, tax_lookup_in):
     # Load tax lookup dictionary
-    tax_lookup = load_tax_lookup(args.tax_lookup)
+    tax_lookup = load_tax_lookup(tax_lookup_in)
 
-    with open(args.json, "r", encoding="utf-8") as fi:
+    with open(json_in, "r", encoding="utf-8") as fi:
         j = json.load(fi)
 
     # Process clusters
     size, cluster_names, rank, name, total = process_clusters(j)
 
     # Create results data
-    d = create_results_data(size, cluster_names, rank, name, total, args.sample_id)
+    d = create_results_data(size, cluster_names, rank, name, total, sample_id)
 
     # Add taxonomic information
     add_taxonomic_info(d, tax_lookup)
@@ -129,7 +105,7 @@ def main():
             "proportion", "cluster_ids", "common_english", "common_translated"
         ])
 
-    with open(args.output_tsv, "w", encoding="utf-8", newline="") as f:
+    with open(output_tsv, "w", encoding="utf-8", newline="") as f:
         df.to_csv(f, sep="\t", index=False)
 
     # Aggregate data for JSON output
@@ -140,9 +116,15 @@ def main():
             aggd[sample_name] = []
         aggd[sample_name].append({k: v for k, v in entry.items() if k != "sample"})
 
-    with open(args.output_json, "w", encoding="utf-8") as fo:
+    with open(output_json, "w", encoding="utf-8") as fo:
         json.dump(aggd, fo, indent=4, sort_keys=True)
 
 
 if __name__ == '__main__':
-    main()
+    main(
+        args.json,
+        args.sample_id,
+        args.output_tsv,
+        args.output_json,
+        args.tax_lookup,
+    )
