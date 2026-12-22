@@ -105,7 +105,7 @@ jobs:
           nextflow run main.nf -profile docker,github_test --outdir ./results --reference_base ./tests/refs --run_name test --input ./tests/data/samples_SE.tsv --primer_set "16S_ILM_ASU184_meat"
 
   test_IL_PE_Vsearch_docker:
-    name: Testing Illumina Vsearch workflow deployment (Docker)
+    name: Testing Illumina PE Vsearch workflow deployment (Docker)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -121,7 +121,7 @@ jobs:
           nextflow run main.nf -profile docker,github_test --outdir ./results --vsearch --reference_base ./tests/refs --run_name test --input ./tests/data/samples.tsv --primer_set "16S_ILM_ASU184_meat"
 
   test_IL_SE_Vsearch_docker:
-    name: Testing Illumina Vsearch workflow deployment (Docker)
+    name: Testing Illumina SE Vsearch workflow deployment (Docker)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
