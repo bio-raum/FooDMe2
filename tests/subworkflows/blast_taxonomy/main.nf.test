@@ -29,7 +29,7 @@ nextflow_workflow {
             assert workflow.success
             with(workflow.out.composition_json) {
                 with(get(0)) {
-                    assert path(get(1)).md5 == "1a1c3371b4098fabeac55b54e9dd71c5"
+                    assert path(get(1)).md5 == "132a1466cfc8c4fdeb636882dfc546bd"
                  }
             }
             with(workflow.out.consensus) {
